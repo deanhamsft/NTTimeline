@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#12100e">
+  <title>The Gospel Timeline · Gospels and Acts, NKJV</title>
+  <meta name="description" content="A scrollable landscape timeline of the four gospels and the book of Acts. Landmarks stay on the path. Zoom in and the quieter scenes appear between them. Scripture links open the NKJV.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect fill='%2312100e' width='32' height='32'/%3E%3Ccircle cx='16' cy='16' r='6' fill='none' stroke='%23e0c27a' stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip" href="#stage">Skip to the timeline</a>
+  <div class="app" id="app">
+    <header class="mast">
+      <div class="brand">
+        <p class="eyebrow">
+          <span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+          Gospels and Acts · NKJV
+        </p>
+        <h1>The Gospel Timeline</h1>
+        <p class="deck">A landscape path through Matthew, Mark, Luke, John, and the book of Acts. Landmarks stay on the path. Zoom in and the quieter scenes appear between them.</p>
+      </div>
+      <div class="tools">
+        <div class="search">
+          <label class="vh" for="search">Search scenes</label>
+          <input id="search" type="search" placeholder="Search scenes" autocomplete="off" enterkeyhint="search">
+          <span id="search-count" class="search-count" aria-live="polite"></span>
+        </div>
+        <div class="zoombox" role="group" aria-label="Zoom">
+          <button type="button" id="zoom-out" aria-label="Zoom out">−</button>
+          <input id="zoom" type="range" min="0.15" max="6" step="0.01" value="1" aria-label="Zoom" aria-valuemin="0.15" aria-valuemax="6">
+          <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
+          <button type="button" id="fit" class="text-btn">Whole story</button>
+          <span id="density" class="density">Landmarks</span>
+        </div>
+        <button type="button" id="about-open" class="text-btn">About</button>
+      </div>
+      <div class="subbar">
+        <div id="filters" class="filters" role="group" aria-label="Show scenes from"></div>
+        <p id="more" class="more"></p>
+        <p id="here" class="here"></p>
+      </div>
+    </header>
+
+    <div class="stage" id="stage" tabindex="-1">
+      <div class="world" id="world" role="group" aria-label="Timeline of the gospels and Acts">
+        <div class="bands" id="bands"></div>
+        <div class="spine" id="spine" aria-hidden="true"></div>
+        <div class="stems" id="stems"></div>
+        <div class="nodes" id="nodes"></div>
+        <div class="cards" id="cards"></div>
+        <div class="whispers" id="whispers"></div>
+      </div>
+      <div class="era-track" id="era-track"></div>
+      <div class="fade fade-left" aria-hidden="true"></div>
+      <div class="fade fade-right" aria-hidden="true"></div>
+      <div id="tooltip" class="tooltip" hidden></div>
+      <div id="coach" class="coach" hidden>
+        <p>Scroll or drag to travel. Zoom in — landmarks stay put, and the quieter scenes appear in the gaps.</p>
+        <button type="button" id="coach-dismiss">Got it</button>
+      </div>
+    </div>
+
+    <div class="minimap" id="minimap" role="slider" aria-label="Overview of the whole story" aria-valuemin="0" aria-valuemax="100" tabindex="0">
+      <div class="minimap-eras" id="minimap-eras"></div>
+      <div class="minimap-ticks" id="minimap-ticks"></div>
+      <div class="minimap-view" id="minimap-view"></div>
+    </div>
+
+    <aside id="drawer" class="drawer" hidden aria-labelledby="drawer-title">
+      <div class="drawer-bar">
+        <button type="button" id="drawer-close" class="text-btn dark">Close</button>
+      </div>
+      <div id="drawer-body" class="drawer-body"></div>
+      <div class="pager">
+        <button type="button" id="earlier" class="text-btn dark">Earlier</button>
+        <button type="button" id="later" class="text-btn dark">Later</button>
+      </div>
+    </aside>
+
+    <dialog id="about" aria-labelledby="about-title">
+      <div class="about-body">
+        <p class="eyebrow dark">How to read this</p>
+        <h2 id="about-title">A path through the gospels and Acts</h2>
+        <p>Scroll or drag to travel. Pinch, hold Ctrl and scroll, or use the slider to zoom. Double-click empty space to zoom toward that point. The button labeled Whole story fits every year on the screen at once.</p>
+        <p>At a glance you see the landmarks. Zoom once and the scenes between them appear. Zoom again and the smaller moments — a saying, a Sabbath, a detail of the passion — take their places. Nothing is removed as you zoom out except the room those scenes need.</p>
+        <p>Filter by book and the scenes that book does not tell step aside. The gaps stay, so you can see where Matthew, Mark, Luke, John, or Acts is quiet. Initials on each card show which books record the scene.</p>
+        <h3>Dates and order</h3>
+        <p>The birth is set on August 27, 3 BC. The crucifixion stays in the spring of AD 30; some historians argue for AD 33. On these dates Jesus is thirty-one at the cross, and about twenty-eight when John baptizes him. A birth in 3 BC falls after the date usually given for Herod’s death, so the infancy follows the view that Herod died in 1 BC. Other years are approximate. Spacing follows the story, so the long quiet of Nazareth and a single week in Jerusalem can both be read. Where the gospels order an episode differently, this page follows a common harmony: Mark’s outline in Galilee, John’s festivals for the years, and Luke’s travel narrative on the way to Jerusalem. Acts continues from the ascension. Pentecost is set in AD 30, Herod Agrippa’s death in AD 44, Gallio in Corinth about AD 51, and Paul’s arrival in Rome about AD 60. It is a reading order. Notes on a scene flag the best-known difficulties.</p>
+        <h3>The NKJV</h3>
+        <p>Titles and summaries are a guide written for this page. The wording of Scripture is not copied here. Each reference opens that passage in the New King James Version on Blue Letter Bible.</p>
+        <h3>Keys</h3>
+        <ul class="keys">
+          <li><kbd>Scroll</kbd> travel</li>
+          <li><kbd>Ctrl</kbd> + scroll, or pinch, zoom</li>
+          <li><kbd>Shift</kbd> + scroll moves up and down when the path is tall</li>
+          <li><kbd>+</kbd> <kbd>−</kbd> zoom · <kbd>F</kbd> whole story · <kbd>0</kbd> landmarks</li>
+          <li><kbd>[</kbd> <kbd>]</kbd> earlier and later scene</li>
+          <li><kbd>/</kbd> search · <kbd>Enter</kbd> next match · <kbd>Esc</kbd> close</li>
+        </ul>
+        <p class="colophon">The letters are not on this path yet.</p>
+        <button type="button" id="about-close" class="text-btn dark">Close</button>
+      </div>
+    </dialog>
+    <p id="status" class="vh" aria-live="polite"></p>
+  </div>
+  <noscript><p class="boot-error">This timeline needs JavaScript.</p></noscript>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
