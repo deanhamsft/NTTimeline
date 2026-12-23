@@ -226,6 +226,29 @@
     });
   }
 
+  function leafFor(ev) {
+    var leaves = window.MANUSCRIPT_LEAVES;
+    if (!leaves || !ev.passages || !ev.passages[0]) return null;
+    var passage = ev.passages[0];
+    var match = String(passage.ref).match(/(\d+)(?::(\d+))?/);
+    if (!match) return null;
+    var chapter = +match[1];
+    var verse = match[2] ? +match[2] : 1;
+    var nearest = null;
+    var nearestDist = Infinity;
+    for (var i = 0; i < leaves.length; i++) {
+      var leaf = leaves[i];
+      if (leaf.book !== passage.gospel) continue;
+      if (leaf.chapter === chapter && verse >= leaf.verse && verse <= leaf.endVerse) return leaf;
+      var dist = Math.abs(leaf.chapter - chapter);
+      if (dist < nearestDist) {
+        nearestDist = dist;
+        nearest = leaf;
+      }
+    }
+    return nearest;
+  }
+
   function alpha(hex, a) {
     var n = parseInt(hex.slice(1), 16);
     return "rgba(" + ((n >> 16) & 255) + "," + ((n >> 8) & 255) + "," + (n & 255) + "," + a + ")";
@@ -358,11 +381,17 @@
       card.dataset.tier = String(ev.tier);
       card.dataset.era = ev.era;
       card.style.setProperty("--era", era.color);
+      var leaf = leafFor(ev);
       card.innerHTML =
+        (leaf
+          ? '<img class="event-ms" alt="" aria-hidden="true" width="560" height="220" decoding="async" loading="lazy" src="' + esc(leaf.src) + '">'
+          : "") +
+        '<span class="event-body">' +
         '<span class="event-kicker">' + esc(ev.when) + "</span>" +
         '<span class="event-title">' + esc(ev.title) + "</span>" +
         '<span class="event-ref">' + esc(ev.passages[0].ref) + "</span>" +
-        '<span class="pips">' + pipsHtml(ev) + "</span>";
+        '<span class="pips">' + pipsHtml(ev) + "</span>" +
+        "</span>";
       card.addEventListener("click", function () {
         if (suppressClick) return;
         onPick(ev.id, false);
@@ -884,6 +913,15 @@
         '<i class="pip on" style="--pip:' + g.color + '">' + g.short + "</i>" +
         '<span class="ref">' + esc(p.ref) + '</span><span class="ext">NKJV</span></a>';
     }).join("");
+    var leaf = leafFor(ev);
+    var credit = window.MANUSCRIPT_CREDIT;
+    var msNote = "";
+    if (leaf && credit) {
+      msNote =
+        '<p class="ms-note">' + esc(credit.name) + ", " + esc(leaf.label) + ". " +
+        esc(credit.detail) + '. <a class="cite" href="' + esc(credit.href) +
+        '" target="_blank" rel="noopener noreferrer">Facsimile</a></p>';
+    }
     drawerBody.style.setProperty("--era", era.color);
     drawerBody.innerHTML =
       '<p class="drawer-kicker">' + esc(era.title) + " · " + esc(ev.when) + "</p>" +
@@ -894,6 +932,7 @@
       (ev.note ? '<p class="note">' + linkifyRefs(ev.note) + "</p>" : "") +
       "<h3>Passages in the NKJV</h3>" +
       links +
+      msNote +
       '<button type="button" class="center-btn" data-action="center">Center on the timeline</button>';
   }
 

@@ -43,7 +43,9 @@ If `python` is not on your PATH, try `py -m http.server 8080`. Stop the server w
 | `css/styles.css` | Layout and appearance |
 | `js/data.js` | Eras and scenes |
 | `js/backgrounds.js` | Paintings that follow the center of the story |
+| `js/manuscripts.js` | Codex Vaticanus pages matched to each card |
 | `js/app.js` | Timeline behavior |
 | `img/bg/` | Public-domain paintings used behind the timeline |
+| `img/ms/` | Public-domain facsimile photographs on the cards |
 
 Edit `js/data.js` to add or change a scene, then refresh the browser. Keep events in story order, and keep each `year` greater than the one before it. Do not paste NKJV text into the summaries.
