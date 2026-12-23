@@ -685,18 +685,18 @@
       msPop.hidden = true;
       return;
     }
-    var w = rect.width * 1.5;
-    var h = rect.height * 1.5;
+    var w = rect.width * 4;
+    var h = rect.height * 4;
     if (msPop.src !== msHover.src) msPop.src = msHover.src;
     msPop.hidden = false;
     msPop.style.width = w + "px";
     msPop.style.height = h + "px";
     var left = (rect.left - host.left) + (rect.width - w) / 2;
     var top = (rect.top - host.top) + (rect.height - h) / 2;
-    var maxL = host.width - w - 8;
-    var maxT = host.height - h - 8;
-    msPop.style.left = Math.max(8, Math.min(left, maxL)) + "px";
-    msPop.style.top = Math.max(8, Math.min(top, maxT)) + "px";
+    if (w + 16 < host.width) left = Math.max(8, Math.min(left, host.width - w - 8));
+    if (h + 16 < host.height) top = Math.max(8, Math.min(top, host.height - h - 8));
+    msPop.style.left = left + "px";
+    msPop.style.top = top + "px";
   }
 
   function applyTransform() {
