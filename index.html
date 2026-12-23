@@ -47,6 +47,12 @@
     </header>
 
     <div class="stage" id="stage" tabindex="-1">
+      <div class="bg-stack" aria-hidden="true">
+        <div class="bg-layer" id="bg-a"></div>
+        <div class="bg-layer" id="bg-b"></div>
+        <div class="bg-scrim"></div>
+      </div>
+      <p class="bg-credit" id="bg-credit"></p>
       <div class="world" id="world" role="group" aria-label="Timeline of the gospels and Acts">
         <div class="bands" id="bands"></div>
         <div class="spine" id="spine" aria-hidden="true"></div>
@@ -93,6 +99,7 @@
         <p>The birth is set on August 27, 3 BC. The crucifixion stays in the spring of AD 30; some historians argue for AD 33. On these dates Jesus is thirty-one at the cross, and about twenty-eight when John baptizes him. A birth in 3 BC falls after the date usually given for Herod’s death, so the infancy follows the view that Herod died in 1 BC. Other years are approximate. Spacing follows the story, so the long quiet of Nazareth and a single week in Jerusalem can both be read. Where the gospels order an episode differently, this page follows a common harmony: Mark’s outline in Galilee, John’s festivals for the years, and Luke’s travel narrative on the way to Jerusalem. Acts continues from the ascension. Pentecost is set in AD 30, Herod Agrippa’s death in AD 44, Gallio in Corinth about AD 51, and Paul’s arrival in Rome about AD 60. It is a reading order. Notes on a scene flag the best-known difficulties.</p>
         <h3>The NKJV</h3>
         <p>Titles and summaries are a guide written for this page. The wording of Scripture is not copied here. Each reference opens that passage in the New King James Version on Blue Letter Bible.</p>
+        <p>Public-domain paintings follow the scene at the center of the screen, from early European and Ethiopian pictures, through medieval painting, to later classical pictures.</p>
         <h3>Keys</h3>
         <ul class="keys">
           <li><kbd>Scroll</kbd> travel</li>
@@ -110,6 +117,7 @@
   </div>
   <noscript><p class="boot-error">This timeline needs JavaScript.</p></noscript>
   <script src="js/data.js"></script>
+  <script src="js/backgrounds.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>
