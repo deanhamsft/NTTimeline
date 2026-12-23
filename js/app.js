@@ -1238,13 +1238,13 @@
     var unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? stage.clientHeight : 1;
     var dx = e.deltaX * unit;
     var dy = e.deltaY * unit;
-    if (e.ctrlKey || e.metaKey) {
-      setZoom(state.zoom * Math.exp(-dy * 0.0016), e.clientX);
+    if (e.ctrlKey || e.metaKey || e.shiftKey) {
+      var delta = Math.abs(dx) > Math.abs(dy) ? dx : dy;
+      setZoom(state.zoom * Math.exp(-delta * 0.0016), e.clientX);
       return;
     }
     markLive();
-    if (e.shiftKey) state.panY -= dy;
-    else if (Math.abs(dx) > Math.abs(dy)) state.panX -= dx;
+    if (Math.abs(dx) > Math.abs(dy)) state.panX -= dx;
     else state.panX -= dy;
     clampPan();
     applyTransform();
