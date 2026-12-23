@@ -382,16 +382,24 @@
       card.dataset.era = ev.era;
       card.style.setProperty("--era", era.color);
       var leaf = leafFor(ev);
-      card.innerHTML =
-        (leaf
-          ? '<img class="event-ms" alt="" aria-hidden="true" width="560" height="220" decoding="async" loading="lazy" src="' + esc(leaf.src) + '">'
-          : "") +
-        '<span class="event-body">' +
+      if (leaf) {
+        var img = document.createElement("img");
+        img.className = "event-ms";
+        img.alt = "";
+        img.width = 560;
+        img.height = 220;
+        img.decoding = "async";
+        img.src = leaf.src;
+        card.appendChild(img);
+      }
+      var body = document.createElement("span");
+      body.className = "event-body";
+      body.innerHTML =
         '<span class="event-kicker">' + esc(ev.when) + "</span>" +
         '<span class="event-title">' + esc(ev.title) + "</span>" +
         '<span class="event-ref">' + esc(ev.passages[0].ref) + "</span>" +
-        '<span class="pips">' + pipsHtml(ev) + "</span>" +
-        "</span>";
+        '<span class="pips">' + pipsHtml(ev) + "</span>";
+      card.appendChild(body);
       card.addEventListener("click", function () {
         if (suppressClick) return;
         onPick(ev.id, false);
