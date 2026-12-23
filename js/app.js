@@ -39,6 +39,8 @@
   var whispersEl = document.getElementById("whispers");
   var eraTrack = document.getElementById("era-track");
   var tooltip = document.getElementById("tooltip");
+  var msPop = document.getElementById("ms-pop");
+  var msHover = null;
   var coach = document.getElementById("coach");
   var minimap = document.getElementById("minimap");
   var minimapEras = document.getElementById("minimap-eras");
@@ -390,6 +392,13 @@
         img.height = 220;
         img.decoding = "async";
         img.src = leaf.src;
+        img.addEventListener("pointerenter", function (e) {
+          if (e.pointerType === "touch") return;
+          showMsPop(img);
+        });
+        img.addEventListener("pointerleave", function () {
+          if (msHover === img) hideMsPop();
+        });
         card.appendChild(img);
       }
       var body = document.createElement("span");
@@ -652,10 +661,49 @@
     });
   }
 
+  function hideMsPop() {
+    msHover = null;
+    if (msPop) msPop.hidden = true;
+  }
+
+  function showMsPop(img) {
+    if (!img || !msPop || stage.classList.contains("is-drag")) return;
+    msHover = img;
+    placeMsPop();
+  }
+
+  function placeMsPop() {
+    if (!msHover || !msPop) return;
+    var card = msHover.closest(".event");
+    if (!card || card.style.pointerEvents === "none" || stage.classList.contains("is-drag")) {
+      hideMsPop();
+      return;
+    }
+    var rect = msHover.getBoundingClientRect();
+    var host = stage.getBoundingClientRect();
+    if (rect.width < 2 || rect.height < 2 || rect.bottom < host.top || rect.top > host.bottom || rect.right < host.left || rect.left > host.right) {
+      msPop.hidden = true;
+      return;
+    }
+    var w = rect.width * 1.5;
+    var h = rect.height * 1.5;
+    if (msPop.src !== msHover.src) msPop.src = msHover.src;
+    msPop.hidden = false;
+    msPop.style.width = w + "px";
+    msPop.style.height = h + "px";
+    var left = (rect.left - host.left) + (rect.width - w) / 2;
+    var top = (rect.top - host.top) + (rect.height - h) / 2;
+    var maxL = host.width - w - 8;
+    var maxT = host.height - h - 8;
+    msPop.style.left = Math.max(8, Math.min(left, maxL)) + "px";
+    msPop.style.top = Math.max(8, Math.min(top, maxT)) + "px";
+  }
+
   function applyTransform() {
     world.style.transform = "translate3d(" + state.panX + "px," + state.panY + "px,0)";
     positionEraTrack();
     positionMinimap();
+    if (msHover) placeMsPop();
   }
 
   function positionEraTrack() {
@@ -1142,6 +1190,7 @@
     if (!drag.moved && Math.hypot(dx, dy) > 5) {
       drag.moved = true;
       stage.classList.add("is-drag");
+      hideMsPop();
       markLive();
       try { stage.setPointerCapture(e.pointerId); } catch (err) { /* already captured */ }
     }
@@ -1174,6 +1223,10 @@
     }
     drag = null;
     stage.classList.remove("is-drag");
+    if (e.pointerType !== "touch") {
+      var under = document.elementFromPoint(e.clientX, e.clientY);
+      if (under && under.classList && under.classList.contains("event-ms")) showMsPop(under);
+    }
     if (stage.hasPointerCapture && stage.hasPointerCapture(e.pointerId)) {
       try { stage.releasePointerCapture(e.pointerId); } catch (err) { /* already released */ }
     }

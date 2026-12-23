@@ -461,7 +461,7 @@ input[type="range"] {
   height: 84px;
   object-fit: cover;
   object-position: center;
-  pointer-events: none;
+  pointer-events: auto;
   border: 0;
   background: #2a241c;
 }
@@ -710,8 +710,20 @@ input[type="range"] {
   flex-direction: column;
 }
 
+.ms-pop {
+  position: absolute;
+  z-index: 7;
+  pointer-events: none;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 4px;
+  background: #2a241c;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5);
+}
+
 .drawer[hidden],
 .tooltip[hidden],
+.ms-pop[hidden],
 .coach[hidden] { display: none !important; }
 
 .drawer-bar {
