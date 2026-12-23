@@ -8,6 +8,7 @@
    tier 2  detail, appears when you zoom further
    Summaries are a reading guide in original wording. Do not paste NKJV text.
    Each passage links to that reference in the NKJV on Blue Letter Bible.
+   An outside link in a summary or note is written [words](https://example.com).
    Acts years follow a common chronology that keeps the crucifixion in AD 30. */
 var GOSPEL_TIMELINE = (function () {
   function p(gospel, ref) {
@@ -211,7 +212,7 @@ var GOSPEL_TIMELINE = (function () {
       era: "infancy",
       year: -1.3479,
       when: "August 27, 3 BC",
-      summary: "A census under Caesar Augustus takes Joseph and Mary from Nazareth to Bethlehem. There Mary gives birth to her firstborn son and lays him in a manger, because there is no room for them in the inn.",
+      summary: "A census under Caesar Augustus takes Joseph and Mary from Nazareth to Bethlehem. There Mary gives birth to her firstborn son and lays him in a manger, because there is no room for them in the inn. We chose 27 Aug 3 BC as the date of this event based upon the work of ;The Ethical Skeptic, documented [here](https://theethicalskeptic.com/2022/02/24/a-curious-ancient-astrological-confluence/)",
       passages: [p("luke", "Luke 2:1–7")]
     },
     {

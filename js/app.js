@@ -267,8 +267,25 @@
     return blbUrl(book, start.chapter, start.verse);
   }
 
+  function safeHttpUrl(url) {
+    try {
+      var parsed = new URL(url);
+      if (parsed.protocol !== "http:" && parsed.protocol !== "https:") return "";
+      return parsed.href;
+    } catch (err) {
+      return "";
+    }
+  }
+
   function linkifyRefs(text) {
-    return esc(text).replace(
+    var slots = [];
+    var marked = String(text).replace(/\[([^\]\n]+)\]\((https?:\/\/[^\s)]+)\)/g, function (match, label, url) {
+      var href = safeHttpUrl(url);
+      if (!href) return match;
+      slots.push('<a class="cite" href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">' + esc(label) + "</a>");
+      return "\u0000L" + (slots.length - 1) + "\u0000";
+    });
+    var html = esc(marked).replace(
       /\b(Matthew|Mark|Luke|John|Acts)(?:\s+at)?\s+(\d+)(?::(\d+))?(?:\s*[-\u2013\u2014]\s*(\d+)(?::(\d+))?)?/g,
       function (match, name, ch, vs) {
         var book = BLB_BOOKS[name.toLowerCase()];
@@ -277,6 +294,9 @@
         return '<a class="cite" href="' + url + '" target="_blank" rel="noopener noreferrer">' + match + "</a>";
       }
     );
+    return html.replace(/\u0000L(\d+)\u0000/g, function (match, index) {
+      return slots[+index] || match;
+    });
   }
 
   function renderChrome() {
@@ -672,9 +692,15 @@
   }
 
   function paintBgLayer(el, item, opacity) {
+    var img = el.querySelector("img");
+    if (!img) {
+      img = document.createElement("img");
+      img.alt = "";
+      el.appendChild(img);
+    }
     if (el.dataset.src !== item.src) {
       el.dataset.src = item.src;
-      el.style.backgroundImage = 'url("' + item.src + '")';
+      img.src = item.src;
     }
     el.style.opacity = opacity.toFixed(3);
   }
