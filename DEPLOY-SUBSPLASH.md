@@ -66,12 +66,15 @@ Open a copy of `css/styles.css`. Make these four edits. SnapPages warns that cus
 html, body {
   margin: 0;
   height: 100%;
+  height: 100dvh;
   background: var(--bg);
   color: var(--ink);
+  overscroll-behavior: none;
 }
 
 body {
   overflow: hidden;
+  -webkit-text-size-adjust: 100%;
 }
 ```
 
