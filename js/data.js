@@ -152,7 +152,7 @@ var GOSPEL_TIMELINE = (function () {
       era: "opening",
       year: -3.1,
       when: "Before Bethlehem",
-      summary: "John begins before Bethlehem. He writes of the Word who was with God and was God, and of that Word becoming a human being and living among people.",
+      summary: "Johns beginning is unique in that he begins the story at the very beginning. \"In the beginning was the Word (logos) and the Word was with God and the Word was God.\" A special and singular relationship throughout all creation.",
       passages: [p("john", "John 1:1–18")]
     },
     {
@@ -162,7 +162,7 @@ var GOSPEL_TIMELINE = (function () {
       era: "infancy",
       year: -2.5589,
       when: "June, 4 BC",
-      summary: "While Zechariah is serving in the temple, Gabriel tells him that Elizabeth will bear a son named John. Zechariah asks how he can know this, and he cannot speak until the child is born.",
+      summary: "Luke begins the chronology of Christ by narating the events surrounding the birth of John the Baptist to Zechariah and Elizabeth. Zechariah is visited by the angel Gabriel while performing his temple duties.",
       passages: [p("luke", "Luke 1:5–25")]
     },
     {
