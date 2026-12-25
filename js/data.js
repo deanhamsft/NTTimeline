@@ -1,8 +1,8 @@
 /* Gospel Timeline — Matthew, Mark, Luke, John, and Acts.
    Add a scene by copying an object. Keep the array in story order and keep
    `year` strictly increasing. There is no year 0: AD 1 is 1, and 1 BC is 0,
-   so 3 BC is -2. The fraction is the part of that year after January 1.
-   The birth is fixed at August 27, 3 BC. The crucifixion stays in AD 30.
+   so 2 BC is -1. The fraction is the part of that year after January 1.
+   The birth is fixed at August 27, 2 BC. The crucifixion stays in AD 30.
    tier 0  landmark, always on the path once you are past the atlas view
    tier 1  scene, appears on the first zoom
    tier 2  detail, appears when you zoom further
@@ -213,7 +213,7 @@ var GOSPEL_TIMELINE = (function () {
       tier: 1,
       era: "infancy",
       year: -1.8521,
-      when: "February, 3 BC",
+      when: "February, 2 BC",
       summary: "Elizabeth bears a son. When the child is named John, Zechariah can speak again, and he blesses the Lord and speaks of the child's work.",
       passages: [p("luke", "Luke 1:57–80")]
     },
@@ -223,7 +223,7 @@ var GOSPEL_TIMELINE = (function () {
       tier: 0,
       era: "infancy",
       year: -1.3479,
-      when: "August 27, 3 BC",
+      when: "August 27, 2 BC",
       summary: "A census under Caesar Augustus takes Joseph and Mary from Nazareth to Bethlehem. There Mary gives birth to her firstborn son and lays him in a manger, because there is no room for them in the inn. We chose 27 Aug 2 BC as the date of this event based upon the work of ;The Ethical Skeptic, documented [here](https://theethicalskeptic.com/2022/02/24/a-curious-ancient-astrological-confluence/)",
       passages: [p("luke", "Luke 2:1–7")]
     },
@@ -265,7 +265,7 @@ var GOSPEL_TIMELINE = (function () {
       year: -0.5479,
       when: "2 BC",
       summary: "Magi from the east follow a star to Jerusalem, then to Bethlehem, and offer gold, frankincense, and myrrh. Warned in a dream, they leave without returning to Herod.",
-      note: "Matthew does not date the visit. Herod's later order against boys two years old and under follows what he learned from the magi, so some time may have passed since the birth. A birth in 3 BC is after the usual date for Herod's death. This page follows the view that he died in 1 BC.",
+      note: "Matthew does not date the visit. Herod's later order against boys two years old and under follows what he learned from the magi, so some time may have passed since the birth. A birth in 2 BC is after the usual date for Herod's death. This page follows the view that he died in 1 BC.",
       passages: [p("matthew", "Matthew 2:1–12", ["Micah 5:2"])]
     },
     {
