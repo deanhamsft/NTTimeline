@@ -26,6 +26,7 @@ You need:
 | `js/backgrounds.js` | Point each painting at Squarespace |
 | `js/manuscripts.js` | Point each card photograph at Squarespace |
 | `js/data.js` | Paste as-is |
+| `js/crossrefs.js` | Leave it out of the paste. It is about 700 KB, above the Code block limit. The local page loads it |
 | `js/app.js` | Paste as-is |
 | `index.html` | Copy the timeline markup only |
 | `img/bg/*.jpg` and `img/elegant-black-white-scrollwork-background.jpg` | Upload these 13 pictures |
@@ -179,7 +180,9 @@ Create a file named `squarespace-paste.html` on your computer. Put the pieces in
 </script>
 ```
 
-From `index.html`, copy the `<div class="app" id="app">` element and the `<noscript>` line under it. Leave out the doctype, `html`, `head`, `body`, the font links at the top (they are already above), and the four `<script src="js/...">` lines at the bottom. Those paths exist only on your computer.
+Leave `js/crossrefs.js` out of this paste. The harvested list is about 700 KB, larger than the Code block. A cross-reference written as the third argument of `p()` still appears. The local page loads `js/crossrefs.js` before `js/app.js`.
+
+From `index.html`, copy the `<div class="app" id="app">` element and the `<noscript>` line under it. Leave out the doctype, `html`, `head`, `body`, the font links at the top (they are already above), and the `<script src="js/...">` lines at the bottom. Those paths exist only on your computer.
 
 The font links ask Google for Fraunces and Outfit. If Squarespace drops them, the timeline uses Palatino, Georgia, and the system sans-serif.
 
@@ -228,7 +231,7 @@ The editor will not respond, or a banner says injected code caused a preview err
 
 ## When the timeline changes
 
-Edit `js/data.js` in the project folder, the same way you would for the local page. Keep each `year` greater than the one before it. An outside link in a summary or note is written `[the words readers see](https://example.com)`. Leave Scripture wording out of the summaries. The page links to the NKJV on Blue Letter Bible and does not copy it.
+Edit `js/data.js` in the project folder, the same way you would for the local page. Keep each `year` greater than the one before it. An outside link in a summary or note is written `[the words readers see](https://example.com)`. A cross-reference is the third argument of a passage, for example `p("matthew", "Matthew 1:18–25", ["Isaiah 7:14"])`, and it appears under that reference in the summary pane. The longer list in `js/crossrefs.js` stays on the local page. Leave Scripture wording out of the summaries. The page links to the NKJV on Blue Letter Bible and does not copy it.
 
 Then replace the matching `<script>` or `<style>` in `squarespace-paste.html`, paste the whole file into the Code block again, and save. A new painting or manuscript page also needs a new Custom Files upload and a new `src` line.
 

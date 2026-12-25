@@ -44,8 +44,9 @@ If `python` is not on your PATH, try `py -m http.server 8080`. Stop the server w
 | `js/data.js` | Eras and scenes |
 | `js/backgrounds.js` | Paintings that follow the center of the story |
 | `js/manuscripts.js` | Codex Vaticanus pages matched to each card |
+| `js/crossrefs.js` | Cross-references harvested from Blue Letter Bible |
 | `js/app.js` | Timeline behavior |
 | `img/bg/` | Public-domain paintings used behind the timeline |
 | `img/ms/` | Public-domain facsimile photographs on the cards |
 
-Edit `js/data.js` to add or change a scene, then refresh the browser. Keep events in story order, and keep each `year` greater than the one before it. Do not paste NKJV text into the summaries.
+Edit `js/data.js` to add or change a scene, then refresh the browser. Keep events in story order, and keep each `year` greater than the one before it. Do not paste NKJV text into the summaries. A cross-reference is the third argument of a passage, for example `p("matthew", "Matthew 1:18–25", ["Isaiah 7:14"])`. It appears under that reference in the summary pane. `js/crossrefs.js` lists the cross-references Blue Letter Bible links from each verse, under that same passage.

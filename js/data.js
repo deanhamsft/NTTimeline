@@ -8,11 +8,28 @@
    tier 2  detail, appears when you zoom further
    Summaries are a reading guide in original wording. Do not paste NKJV text.
    Each passage links to that reference in the NKJV on Blue Letter Bible.
-   An outside link in a summary or note is written [words](https://example.com).
+   A cross-reference is the optional third argument of p(). It is listed in
+   the summary pane under that direct reference and opens the same way:
+     p("matthew", "Matthew 1:18–25", ["Isaiah 7:14"])
+   A single string works in place of the array. Write the book and
+   chapter:verse. One-chapter books may be "Jude 14" or "Jude 1:14".
+   Psalm and Song of Songs are accepted spellings. js/crossrefs.js holds
+   the cross-references Blue Letter Bible links from each verse. Those
+   are shown under the same passage. An outside link in a
+   summary or note is written [words](https://example.com).
    Acts years follow a common chronology that keeps the crucifixion in AD 30. */
 var GOSPEL_TIMELINE = (function () {
-  function p(gospel, ref) {
-    return { gospel: gospel, ref: ref };
+  function p(gospel, ref, cross) {
+    var item = { gospel: gospel, ref: ref };
+    if (typeof cross === "string" && cross.trim()) item.cross = [cross.trim()];
+    else if (cross && cross.length) {
+      item.cross = cross.filter(function (cite) {
+        return String(cite).trim();
+      }).map(function (cite) {
+        return String(cite).trim();
+      });
+    }
+    return item;
   }
 
   var eras = [
@@ -172,7 +189,7 @@ var GOSPEL_TIMELINE = (function () {
       era: "infancy",
       year: -2.1014,
       when: "November, 4 BC",
-      summary: "In Nazareth, Gabriel tells Mary she will conceive a son by the Holy Spirit and name him Jesus. He will reign on David's throne. Mary receives the promise.",
+      summary: "In Nazareth, Gabriel tells Mary she will conceive a son by the Holy Spirit and shall name him Jesus. He will reign on David's throne. Mary receives the promise.",
       passages: [p("luke", "Luke 1:26–38")]
     },
     {
@@ -182,8 +199,8 @@ var GOSPEL_TIMELINE = (function () {
       era: "infancy",
       year: -2.0658,
       when: "December, 4 BC",
-      summary: "Joseph, learning that Mary is with child, plans to end the betrothal quietly. An angel tells him in a dream that the child is of the Holy Spirit, and Joseph takes Mary as his wife.",
-      passages: [p("matthew", "Matthew 1:18–25")]
+      summary: "Joseph, learning that Mary is with child, decides to end the betrothal quietly. Gabriel tells him in a dream that the child is of the Holy Spirit, and that he should take Mary as his wife.",
+      passages: [p("matthew", "Matthew 1:18–25", ["Isaiah 7:14"])]
     },
     {
       id: "visitation",
@@ -192,7 +209,7 @@ var GOSPEL_TIMELINE = (function () {
       era: "infancy",
       year: -2.0466,
       when: "December, 4 BC",
-      summary: "Mary goes to Elizabeth in the hill country of Judah. The child in Elizabeth leaps, Elizabeth blesses Mary, and Mary praises God. She stays about three months and returns home.",
+      summary: "Mary goes to Elizabeth in the hill country of Judah. The child John leaps in Elizabeth's womb, Elizabeth blesses Mary, and Mary praises God. Mary remains with Elizabeth about three months and then returns home.",
       passages: [p("luke", "Luke 1:39–56")]
     },
     {
@@ -202,7 +219,7 @@ var GOSPEL_TIMELINE = (function () {
       era: "infancy",
       year: -1.8521,
       when: "February, 3 BC",
-      summary: "Elizabeth bears a son. When the child is named John, Zechariah can speak again, and he blesses the Lord and speaks of the child's work.",
+      summary: "Elizabeth bears a son. When the child is given the name John, suddenly Zechariah can speak again, and he blesses the Lord and speaks of the child's work.",
       passages: [p("luke", "Luke 1:57–80")]
     },
     {
@@ -212,7 +229,7 @@ var GOSPEL_TIMELINE = (function () {
       era: "infancy",
       year: -1.3479,
       when: "August 27, 3 BC",
-      summary: "A census under Caesar Augustus takes Joseph and Mary from Nazareth to Bethlehem. There Mary gives birth to her firstborn son and lays him in a manger, because there is no room for them in the inn. We chose 27 Aug 2 BC as the date of this event based upon the work of ;The Ethical Skeptic, documented [here](https://theethicalskeptic.com/2022/02/24/a-curious-ancient-astrological-confluence/)",
+      summary: "A census decered from Caesar Augustus takes Joseph and Mary from Nazareth to Bethlehem. There Mary gives birth to her firstborn son and lays him in a manger. We chose 27 Aug 2 BC as the date of this event based upon the work of \"The Ethical Skeptic\", documented [here](https://theethicalskeptic.com/2022/02/24/a-curious-ancient-astrological-confluence/)",
       passages: [p("luke", "Luke 2:1–7")]
     },
     {
@@ -254,7 +271,7 @@ var GOSPEL_TIMELINE = (function () {
       when: "2 BC",
       summary: "Magi from the east follow a star to Jerusalem, then to Bethlehem, and offer gold, frankincense, and myrrh. Warned in a dream, they leave without returning to Herod.",
       note: "Matthew does not date the visit. Herod's later order against boys two years old and under follows what he learned from the magi, so some time may have passed since the birth. A birth in 3 BC is after the usual date for Herod's death. This page follows the view that he died in 1 BC.",
-      passages: [p("matthew", "Matthew 2:1–12")]
+      passages: [p("matthew", "Matthew 2:1–12", ["Micah 5:2"])]
     },
     {
       id: "egypt",
@@ -264,7 +281,7 @@ var GOSPEL_TIMELINE = (function () {
       year: -0.5342,
       when: "2 BC",
       summary: "An angel warns Joseph to take the child and his mother to Egypt. They stay until Herod dies.",
-      passages: [p("matthew", "Matthew 2:13–15")]
+      passages: [p("matthew", "Matthew 2:13–15", ["Hosea 11:1"])]
     },
     {
       id: "innocents",
@@ -274,7 +291,7 @@ var GOSPEL_TIMELINE = (function () {
       year: -0.5205,
       when: "2 BC",
       summary: "Herod orders the killing of the boys in Bethlehem and the region around it, two years old and under, according to the time he had learned from the magi.",
-      passages: [p("matthew", "Matthew 2:16–18")]
+      passages: [p("matthew", "Matthew 2:16–18", ["Jeremiah 31:15"])]
     },
     {
       id: "return",
@@ -308,7 +325,8 @@ var GOSPEL_TIMELINE = (function () {
         p("matthew", "Matthew 3:1–12"),
         p("mark", "Mark 1:1–8"),
         p("luke", "Luke 3:1–18"),
-        p("john", "John 1:19–28")
+        p("john", "John 1:19–28",
+        ["Isaiah 40:3"])
       ]
     },
     {
@@ -455,7 +473,7 @@ var GOSPEL_TIMELINE = (function () {
       summary: "In Nazareth's synagogue Jesus reads from Isaiah and says the scripture is fulfilled in their hearing. The town turns against him. He passes through the crowd and goes on his way.",
       note: "Luke tells this rejection at the start of the Galilean ministry. Matthew and Mark tell of a rejection at Nazareth later. It is shown once, here.",
       passages: [
-        p("luke", "Luke 4:14–30"),
+        p("luke", "Luke 4:14–30", ["Isaiah 61:1–2"]),
         p("matthew", "Matthew 13:53–58"),
         p("mark", "Mark 6:1–6")
       ]
@@ -1426,7 +1444,9 @@ var GOSPEL_TIMELINE = (function () {
         p("matthew", "Matthew 21:1–11"),
         p("mark", "Mark 11:1–10"),
         p("luke", "Luke 19:28–40"),
-        p("john", "John 12:12–19")
+        p("john", "John 12:12–19",
+          ["Zechariah 9:9"]
+        )
       ]
     },
     {
@@ -1481,7 +1501,9 @@ var GOSPEL_TIMELINE = (function () {
       passages: [
         p("matthew", "Matthew 21:12–17"),
         p("mark", "Mark 11:15–19"),
-        p("luke", "Luke 19:45–48")
+        p("luke", "Luke 19:45–48",
+          ["Isaiah 56:7", "Jeremiah 7:11"]
+        )
       ]
     },
     {
@@ -2413,7 +2435,7 @@ var GOSPEL_TIMELINE = (function () {
       when: "The road to Gaza",
       summary: "An angel sends Philip to the desert road. He meets an Ethiopian official of the queen, riding home and reading Isaiah. Philip begins from that passage and tells him the good news of Jesus. The man asks to be baptized, and Philip baptizes him.",
       note: "The NKJV includes the official's confession in Acts 8:37. A footnote records that the earliest manuscripts, and many later ones, omit that verse.",
-      passages: [p("acts", "Acts 8:26–40")]
+      passages: [p("acts", "Acts 8:26–40", ["Isaiah 53:7–8"])]
     },
     {
       id: "damascus",
