@@ -8,11 +8,23 @@
    tier 2  detail, appears when you zoom further
    Summaries are a reading guide in original wording. Do not paste NKJV text.
    Each passage links to that reference in the NKJV on Blue Letter Bible.
+   An NKJV footnote that names another verse is the optional third argument
+   of p(), for example p("matthew", "Matthew 1:18–25", ["Isaiah 7:14"]).
+   It is shown under that passage. Textual notes are not included.
    An outside link in a summary or note is written [words](https://example.com).
    Acts years follow a common chronology that keeps the crucifixion in AD 30. */
 var GOSPEL_TIMELINE = (function () {
-  function p(gospel, ref) {
-    return { gospel: gospel, ref: ref };
+  function p(gospel, ref, cross) {
+    var item = { gospel: gospel, ref: ref };
+    if (typeof cross === "string" && cross.trim()) item.cross = [cross.trim()];
+    else if (cross && cross.length) {
+      item.cross = cross.filter(function (cite) {
+        return String(cite).trim();
+      }).map(function (cite) {
+        return String(cite).trim();
+      });
+    }
+    return item;
   }
 
   var eras = [
@@ -163,7 +175,7 @@ var GOSPEL_TIMELINE = (function () {
       year: -2.5589,
       when: "June, 4 BC",
       summary: "Luke begins the chronology of Christ by narating the events surrounding the birth of John the Baptist to Zechariah and Elizabeth. Zechariah is visited by the angel Gabriel while performing his temple duties.",
-      passages: [p("luke", "Luke 1:5–25")]
+      passages: [p("luke", "Luke 1:5–25", ["Malachi 4:5–6"])]
     },
     {
       id: "annunciation",
@@ -183,7 +195,7 @@ var GOSPEL_TIMELINE = (function () {
       year: -2.0658,
       when: "December, 4 BC",
       summary: "Joseph, learning that Mary is with child, plans to end the betrothal quietly. An angel tells him in a dream that the child is of the Holy Spirit, and Joseph takes Mary as his wife.",
-      passages: [p("matthew", "Matthew 1:18–25")]
+      passages: [p("matthew", "Matthew 1:18–25", ["Isaiah 7:14"])]
     },
     {
       id: "visitation",
@@ -243,7 +255,7 @@ var GOSPEL_TIMELINE = (function () {
       year: -1.2384,
       when: "About forty days later",
       summary: "At the temple, Simeon takes the child in his arms and blesses God. He tells Mary that a sword will pierce her own soul. The prophet Anna speaks of the child to those waiting for Jerusalem's redemption.",
-      passages: [p("luke", "Luke 2:22–38")]
+      passages: [p("luke", "Luke 2:22–38", ["Exodus 13:2","Exodus 13:12","Exodus 13:15","Leviticus 12:8"])]
     },
     {
       id: "magi",
@@ -254,7 +266,7 @@ var GOSPEL_TIMELINE = (function () {
       when: "2 BC",
       summary: "Magi from the east follow a star to Jerusalem, then to Bethlehem, and offer gold, frankincense, and myrrh. Warned in a dream, they leave without returning to Herod.",
       note: "Matthew does not date the visit. Herod's later order against boys two years old and under follows what he learned from the magi, so some time may have passed since the birth. A birth in 3 BC is after the usual date for Herod's death. This page follows the view that he died in 1 BC.",
-      passages: [p("matthew", "Matthew 2:1–12")]
+      passages: [p("matthew", "Matthew 2:1–12", ["Micah 5:2"])]
     },
     {
       id: "egypt",
@@ -264,7 +276,7 @@ var GOSPEL_TIMELINE = (function () {
       year: -0.5342,
       when: "2 BC",
       summary: "An angel warns Joseph to take the child and his mother to Egypt. They stay until Herod dies.",
-      passages: [p("matthew", "Matthew 2:13–15")]
+      passages: [p("matthew", "Matthew 2:13–15", ["Hosea 11:1"])]
     },
     {
       id: "innocents",
@@ -274,7 +286,7 @@ var GOSPEL_TIMELINE = (function () {
       year: -0.5205,
       when: "2 BC",
       summary: "Herod orders the killing of the boys in Bethlehem and the region around it, two years old and under, according to the time he had learned from the magi.",
-      passages: [p("matthew", "Matthew 2:16–18")]
+      passages: [p("matthew", "Matthew 2:16–18", ["Jeremiah 31:15"])]
     },
     {
       id: "return",
@@ -305,10 +317,10 @@ var GOSPEL_TIMELINE = (function () {
       when: "c. AD 26",
       summary: "John the Baptist calls people to repentance and baptizes in the Jordan. He tells the crowds that someone stronger than he is coming after him.",
       passages: [
-        p("matthew", "Matthew 3:1–12"),
-        p("mark", "Mark 1:1–8"),
-        p("luke", "Luke 3:1–18"),
-        p("john", "John 1:19–28")
+        p("matthew", "Matthew 3:1–12", ["Isaiah 40:3"]),
+        p("mark", "Mark 1:1–8", ["Malachi 3:1","Isaiah 40:3"]),
+        p("luke", "Luke 3:1–18", ["Isaiah 40:3–5"]),
+        p("john", "John 1:19–28", ["Isaiah 40:3"])
       ]
     },
     {
@@ -344,9 +356,9 @@ var GOSPEL_TIMELINE = (function () {
       when: "Forty days",
       summary: "The Spirit leads Jesus into the wilderness. He refuses to turn stones into bread, to force a spectacle at the temple, or to take the kingdoms on the tempter's terms.",
       passages: [
-        p("matthew", "Matthew 4:1–11"),
+        p("matthew", "Matthew 4:1–11", ["Deuteronomy 8:3","Psalm 91:11–12","Deuteronomy 6:16","Deuteronomy 6:13"]),
         p("mark", "Mark 1:12–13"),
-        p("luke", "Luke 4:1–13")
+        p("luke", "Luke 4:1–13", ["Deuteronomy 8:3","Deuteronomy 6:13","Psalm 91:11–12","Deuteronomy 6:16"])
       ]
     },
     {
@@ -378,7 +390,7 @@ var GOSPEL_TIMELINE = (function () {
       when: "Passover, c. AD 27",
       summary: "At Passover in Jerusalem, Jesus drives out the sellers and the money changers. Asked for a sign, he speaks of raising the temple of his body.",
       note: "John tells of a temple clearing at this first Passover. Matthew, Mark, and Luke tell of one during passion week. Whether these are two events or one is disputed. Both are shown.",
-      passages: [p("john", "John 2:13–25")]
+      passages: [p("john", "John 2:13–25", ["Psalm 69:9"])]
     },
     {
       id: "nicodemus",
@@ -455,7 +467,7 @@ var GOSPEL_TIMELINE = (function () {
       summary: "In Nazareth's synagogue Jesus reads from Isaiah and says the scripture is fulfilled in their hearing. The town turns against him. He passes through the crowd and goes on his way.",
       note: "Luke tells this rejection at the start of the Galilean ministry. Matthew and Mark tell of a rejection at Nazareth later. It is shown once, here.",
       passages: [
-        p("luke", "Luke 4:14–30"),
+        p("luke", "Luke 4:14–30", ["Isaiah 61:1–2"]),
         p("matthew", "Matthew 13:53–58"),
         p("mark", "Mark 6:1–6")
       ]
@@ -468,7 +480,7 @@ var GOSPEL_TIMELINE = (function () {
       year: 28.024,
       when: "c. AD 27",
       summary: "Jesus leaves Nazareth and lives in Capernaum by the sea, and he begins to announce that the kingdom of heaven is at hand.",
-      passages: [p("matthew", "Matthew 4:13–17")]
+      passages: [p("matthew", "Matthew 4:13–17", ["Isaiah 9:1–2"])]
     },
     {
       id: "fishermen",
@@ -503,7 +515,7 @@ var GOSPEL_TIMELINE = (function () {
       when: "The same day",
       summary: "Jesus heals Simon's mother-in-law of a fever. At sunset the town brings the sick to the door, and he heals them.",
       passages: [
-        p("matthew", "Matthew 8:14–17"),
+        p("matthew", "Matthew 8:14–17", ["Isaiah 53:4"]),
         p("mark", "Mark 1:29–34"),
         p("luke", "Luke 4:38–41")
       ]
@@ -559,7 +571,7 @@ var GOSPEL_TIMELINE = (function () {
       when: "c. AD 28",
       summary: "Jesus calls a tax collector, Levi, also called Matthew, from the tax booth. At the meal that follows, Jesus says he has not come to call the righteous, but sinners.",
       passages: [
-        p("matthew", "Matthew 9:9–13"),
+        p("matthew", "Matthew 9:9–13", ["Hosea 6:6"]),
         p("mark", "Mark 2:13–17"),
         p("luke", "Luke 5:27–32")
       ]
@@ -587,7 +599,7 @@ var GOSPEL_TIMELINE = (function () {
       when: "A Sabbath",
       summary: "The disciples pluck heads of grain on the Sabbath. Jesus speaks of David and the priests, and says the Son of Man is lord of the Sabbath.",
       passages: [
-        p("matthew", "Matthew 12:1–8"),
+        p("matthew", "Matthew 12:1–8", ["Hosea 6:6"]),
         p("mark", "Mark 2:23–28"),
         p("luke", "Luke 6:1–5")
       ]
@@ -654,7 +666,7 @@ var GOSPEL_TIMELINE = (function () {
       when: "c. AD 28",
       summary: "On a mountain, Jesus teaches the crowds: blessings and woes, anger, love of enemies, prayer, treasure, anxiety, judging, and the two houses, one on rock and one on sand.",
       note: "Matthew's Sermon on the Mount and Luke's Sermon on the Plain are shown as one landmark. They may be one occasion or two with shared teaching.",
-      passages: [p("matthew", "Matthew 5:1–7:29"), p("luke", "Luke 6:17–49")]
+      passages: [p("matthew", "Matthew 5:1–7:29", ["Exodus 20:13","Deuteronomy 5:17","Exodus 20:14","Deuteronomy 5:18","Exodus 21:24","Leviticus 24:20","Deuteronomy 19:21","Leviticus 19:18"]), p("luke", "Luke 6:17–49")]
     },
     {
       id: "beatitudes",
@@ -725,7 +737,7 @@ var GOSPEL_TIMELINE = (function () {
       year: 28.696,
       when: "c. AD 28",
       summary: "John, in prison, sends disciples to ask whether Jesus is the one who is coming. Jesus points to what they see and hear, then speaks to the crowds about John.",
-      passages: [p("matthew", "Matthew 11:2–19"), p("luke", "Luke 7:18–35")]
+      passages: [p("matthew", "Matthew 11:2–19", ["Malachi 3:1"]), p("luke", "Luke 7:18–35", ["Malachi 3:1"])]
     },
     {
       id: "sinful-woman",
@@ -757,9 +769,9 @@ var GOSPEL_TIMELINE = (function () {
       when: "By the sea",
       summary: "From a boat, Jesus tells of a sower whose seed falls on the path, the rock, the thorns, and good soil. He explains it to the disciples as a picture of hearing the word.",
       passages: [
-        p("matthew", "Matthew 13:1–23"),
-        p("mark", "Mark 4:1–20"),
-        p("luke", "Luke 8:4–15")
+        p("matthew", "Matthew 13:1–23", ["Isaiah 6:9–10"]),
+        p("mark", "Mark 4:1–20", ["Isaiah 6:9–10"]),
+        p("luke", "Luke 8:4–15", ["Isaiah 6:9"])
       ]
     },
     {
@@ -854,7 +866,7 @@ var GOSPEL_TIMELINE = (function () {
       when: "c. AD 29",
       summary: "Jesus sends the Twelve with authority over unclean spirits, to heal, and to announce the kingdom. They go out and call people to repentance.",
       passages: [
-        p("matthew", "Matthew 10:1–11:1"),
+        p("matthew", "Matthew 10:1–11:1", ["Micah 7:6"]),
         p("mark", "Mark 6:7–13"),
         p("luke", "Luke 9:1–6")
       ]
@@ -910,7 +922,7 @@ var GOSPEL_TIMELINE = (function () {
       year: 29.176,
       when: "Capernaum synagogue",
       summary: "In the synagogue at Capernaum, Jesus tells the crowd not to labor only for food that perishes. He says he is the bread of life that comes down from heaven.",
-      passages: [p("john", "John 6:22–59")]
+      passages: [p("john", "John 6:22–59", ["Exodus 16:4","Nehemiah 9:15","Psalm 78:24","Isaiah 54:13"])]
     },
     {
       id: "many-leave",
@@ -940,7 +952,7 @@ var GOSPEL_TIMELINE = (function () {
       year: 29.272,
       when: "c. AD 29",
       summary: "Pharisees and scribes object that the disciples eat with unwashed hands. Jesus says that what comes out of the heart is what defiles a person, not food going in.",
-      passages: [p("matthew", "Matthew 15:1–20"), p("mark", "Mark 7:1–23")]
+      passages: [p("matthew", "Matthew 15:1–20", ["Exodus 20:12","Deuteronomy 5:16","Exodus 21:17","Isaiah 29:13"]), p("mark", "Mark 7:1–23", ["Isaiah 29:13","Exodus 20:12","Deuteronomy 5:16","Exodus 21:17"])]
     },
     {
       id: "canaanite",
@@ -1135,7 +1147,7 @@ var GOSPEL_TIMELINE = (function () {
       year: 29.86,
       when: "On the way",
       summary: "A lawyer asks who his neighbor is. Jesus tells of a man left half dead on the road to Jericho. A priest and a Levite pass by. A Samaritan binds his wounds and pays for his care.",
-      passages: [p("luke", "Luke 10:25–37")]
+      passages: [p("luke", "Luke 10:25–37", ["Deuteronomy 6:5","Leviticus 19:18"])]
     },
     {
       id: "martha-mary",
@@ -1206,7 +1218,7 @@ var GOSPEL_TIMELINE = (function () {
       year: 29.965,
       when: "The Feast of Dedication",
       summary: "At the Feast of Dedication, in winter, Jesus walks in Solomon's porch. He says that he and the Father are one. They try to seize him, and he withdraws beyond the Jordan, where many believe.",
-      passages: [p("john", "John 10:22–42")]
+      passages: [p("john", "John 10:22–42", ["Psalm 82:6"])]
     },
     {
       id: "bent-woman",
@@ -1318,8 +1330,8 @@ var GOSPEL_TIMELINE = (function () {
       when: "Judea beyond the Jordan",
       summary: "Pharisees ask whether it is lawful to divorce for any cause. Jesus speaks of marriage from the beginning of creation, and of what God has joined together.",
       passages: [
-        p("matthew", "Matthew 19:1–12"),
-        p("mark", "Mark 10:1–12")
+        p("matthew", "Matthew 19:1–12", ["Genesis 1:27","Genesis 5:2","Genesis 2:24"]),
+        p("mark", "Mark 10:1–12", ["Genesis 1:27","Genesis 5:2","Genesis 2:24"])
       ]
     },
     {
@@ -1345,9 +1357,9 @@ var GOSPEL_TIMELINE = (function () {
       when: "On the way to Jerusalem",
       summary: "A man asks what he must do to inherit eternal life. Jesus tells him to sell what he has, give to the poor, and follow. He goes away sad. Jesus speaks of a camel and the eye of a needle.",
       passages: [
-        p("matthew", "Matthew 19:16–30"),
-        p("mark", "Mark 10:17–31"),
-        p("luke", "Luke 18:18–30")
+        p("matthew", "Matthew 19:16–30", ["Exodus 20:12–16","Deuteronomy 5:16–20","Leviticus 19:18"]),
+        p("mark", "Mark 10:17–31", ["Exodus 20:12–16","Deuteronomy 5:16–20"]),
+        p("luke", "Luke 18:18–30", ["Exodus 20:12–16","Deuteronomy 5:16–20"])
       ]
     },
     {
@@ -1423,10 +1435,10 @@ var GOSPEL_TIMELINE = (function () {
       when: "Sunday",
       summary: "Jesus rides a young donkey into Jerusalem. Crowds spread cloaks and branches and bless the coming king. When Pharisees tell him to rebuke them, he refuses.",
       passages: [
-        p("matthew", "Matthew 21:1–11"),
-        p("mark", "Mark 11:1–10"),
-        p("luke", "Luke 19:28–40"),
-        p("john", "John 12:12–19")
+        p("matthew", "Matthew 21:1–11", ["Zechariah 9:9","Psalm 118:26"]),
+        p("mark", "Mark 11:1–10", ["Psalm 118:26"]),
+        p("luke", "Luke 19:28–40", ["Psalm 118:26"]),
+        p("john", "John 12:12–19", ["Psalm 118:26","Zechariah 9:9"])
       ]
     },
     {
@@ -1479,9 +1491,9 @@ var GOSPEL_TIMELINE = (function () {
       summary: "Jesus drives out those buying and selling in the temple and overturns the tables of the money changers. He says the house is to be called a house of prayer. The chief priests look for a way to destroy him.",
       note: "See also the clearing John places at the first Passover. Readers differ on whether John and the Synoptics record one event or two.",
       passages: [
-        p("matthew", "Matthew 21:12–17"),
-        p("mark", "Mark 11:15–19"),
-        p("luke", "Luke 19:45–48")
+        p("matthew", "Matthew 21:12–17", ["Isaiah 56:7","Jeremiah 7:11","Psalm 8:2"]),
+        p("mark", "Mark 11:15–19", ["Isaiah 56:7","Jeremiah 7:11"]),
+        p("luke", "Luke 19:45–48", ["Isaiah 56:7","Jeremiah 7:11"])
       ]
     },
     {
@@ -1527,9 +1539,9 @@ var GOSPEL_TIMELINE = (function () {
       when: "Tuesday",
       summary: "A landowner's tenants beat his servants and kill his son to seize the inheritance. Jesus asks what the owner will do, and he speaks of the stone the builders rejected.",
       passages: [
-        p("matthew", "Matthew 21:33–46"),
-        p("mark", "Mark 12:1–12"),
-        p("luke", "Luke 20:9–19")
+        p("matthew", "Matthew 21:33–46", ["Psalm 118:22–23"]),
+        p("mark", "Mark 12:1–12", ["Psalm 118:22–23"]),
+        p("luke", "Luke 20:9–19", ["Psalm 118:22"])
       ]
     },
     {
@@ -1565,9 +1577,9 @@ var GOSPEL_TIMELINE = (function () {
       when: "Tuesday",
       summary: "Sadducees pose a riddle about seven brothers and one wife. Jesus says they know neither the Scriptures nor the power of God, and that God is the God of the living.",
       passages: [
-        p("matthew", "Matthew 22:23–33"),
-        p("mark", "Mark 12:18–27"),
-        p("luke", "Luke 20:27–40")
+        p("matthew", "Matthew 22:23–33", ["Exodus 3:6","Exodus 3:15"]),
+        p("mark", "Mark 12:18–27", ["Exodus 3:6","Exodus 3:15"]),
+        p("luke", "Luke 20:27–40", ["Exodus 3:6","Exodus 3:15"])
       ]
     },
     {
@@ -1578,7 +1590,7 @@ var GOSPEL_TIMELINE = (function () {
       year: 30.2676,
       when: "Tuesday",
       summary: "Asked which commandment is the greatest, Jesus names love of God with the whole heart, and love of neighbor as oneself. A scribe agrees, and Jesus says he is not far from the kingdom.",
-      passages: [p("matthew", "Matthew 22:34–40"), p("mark", "Mark 12:28–34")]
+      passages: [p("matthew", "Matthew 22:34–40", ["Deuteronomy 6:5","Leviticus 19:18"]), p("mark", "Mark 12:28–34", ["Deuteronomy 6:4–5","Leviticus 19:18"])]
     },
     {
       id: "davids-son",
@@ -1589,9 +1601,9 @@ var GOSPEL_TIMELINE = (function () {
       when: "Tuesday",
       summary: "Jesus asks how the Christ can be merely David's son if David, in the Spirit, calls him lord. No one can answer, and the questions stop.",
       passages: [
-        p("matthew", "Matthew 22:41–46"),
-        p("mark", "Mark 12:35–37"),
-        p("luke", "Luke 20:41–44")
+        p("matthew", "Matthew 22:41–46", ["Psalm 110:1"]),
+        p("mark", "Mark 12:35–37", ["Psalm 110:1"]),
+        p("luke", "Luke 20:41–44", ["Psalm 110:1"])
       ]
     },
     {
@@ -1603,7 +1615,7 @@ var GOSPEL_TIMELINE = (function () {
       when: "Tuesday",
       summary: "Jesus warns the crowds about the scribes and pronounces a series of woes on religious leaders who shut the kingdom, strain out a gnat, and neglect justice and mercy. He laments over Jerusalem.",
       passages: [
-        p("matthew", "Matthew 23:1–39"),
+        p("matthew", "Matthew 23:1–39", ["Psalm 118:26"]),
         p("mark", "Mark 12:38–40"),
         p("luke", "Luke 20:45–47")
       ]
@@ -1627,8 +1639,8 @@ var GOSPEL_TIMELINE = (function () {
       when: "Tuesday, on the Mount of Olives",
       summary: "Sitting on the Mount of Olives, Jesus answers questions about the temple's fall and the end of the age. He speaks of wars, persecution, a desolating sacrilege, the coming of the Son of Man, and the need to watch.",
       passages: [
-        p("matthew", "Matthew 24:1–25:46"),
-        p("mark", "Mark 13:1–37"),
+        p("matthew", "Matthew 24:1–25:46", ["Daniel 11:31","Daniel 12:11"]),
+        p("mark", "Mark 13:1–37", ["Daniel 11:31","Daniel 12:11"]),
         p("luke", "Luke 21:5–36")
       ]
     },
@@ -1654,7 +1666,7 @@ var GOSPEL_TIMELINE = (function () {
       year: 30.2748,
       when: "Tuesday",
       summary: "Jesus warns of false messiahs, wars, earthquakes, and persecution, and of a desolating sacrilege. He tells those in Judea to flee, and says the gospel will be proclaimed to all nations.",
-      passages: [p("matthew", "Matthew 24:3–28"), p("mark", "Mark 13:3–23")]
+      passages: [p("matthew", "Matthew 24:3–28", ["Daniel 11:31","Daniel 12:11"]), p("mark", "Mark 13:3–23", ["Daniel 11:31","Daniel 12:11"])]
     },
     {
       id: "son-of-man-comes",
@@ -1739,7 +1751,7 @@ var GOSPEL_TIMELINE = (function () {
         p("matthew", "Matthew 26:20–29"),
         p("mark", "Mark 14:17–25"),
         p("luke", "Luke 22:14–23"),
-        p("john", "John 13:1–30")
+        p("john", "John 13:1–30", ["Psalm 41:9"])
       ]
     },
     {
@@ -1800,8 +1812,8 @@ var GOSPEL_TIMELINE = (function () {
       when: "Thursday night",
       summary: "Jesus tells the disciples they will all fall away, and tells Peter that before the rooster crows he will deny him three times. Peter insists he will not.",
       passages: [
-        p("matthew", "Matthew 26:30–35"),
-        p("mark", "Mark 14:26–31"),
+        p("matthew", "Matthew 26:30–35", ["Zechariah 13:7"]),
+        p("mark", "Mark 14:26–31", ["Zechariah 13:7"]),
         p("luke", "Luke 22:31–34"),
         p("john", "John 13:36–38")
       ]
@@ -1834,7 +1846,7 @@ var GOSPEL_TIMELINE = (function () {
       year: 30.2928,
       when: "Thursday night",
       summary: "Jesus warns the disciples they will be put out of the synagogues, and says it is better for them that he goes away, because the Helper will come. Their sorrow, he says, will turn to joy.",
-      passages: [p("john", "John 15:18–16:33")]
+      passages: [p("john", "John 15:18–16:33", ["Psalm 69:4"])]
     },
     {
       id: "high-priestly-prayer",
@@ -1962,7 +1974,7 @@ var GOSPEL_TIMELINE = (function () {
       year: 30.3048,
       when: "Friday morning",
       summary: "Seeing that Jesus is condemned, Judas regrets what he has done, returns the thirty pieces of silver, and hangs himself. The priests buy a potter's field with the money.",
-      passages: [p("matthew", "Matthew 27:3–10")]
+      passages: [p("matthew", "Matthew 27:3–10", ["Jeremiah 32:6–9"])]
     },
     {
       id: "pilate",
@@ -2015,10 +2027,10 @@ var GOSPEL_TIMELINE = (function () {
       summary: "Jesus is crucified at Golgotha between two criminals. A charge is fixed over him. Soldiers divide his clothes. Darkness comes over the land. Women who followed him from Galilee look on from a distance.",
       note: "Mark says Jesus is crucified at the third hour. John places Pilate's judgment about the sixth hour. The hours may be counted differently. This timeline follows the shared sequence of the day rather than settling the clock.",
       passages: [
-        p("matthew", "Matthew 27:32–56"),
-        p("mark", "Mark 15:21–41"),
-        p("luke", "Luke 23:26–49"),
-        p("john", "John 19:16–37")
+        p("matthew", "Matthew 27:32–56", ["Psalm 22:18","Psalm 22:1"]),
+        p("mark", "Mark 15:21–41", ["Isaiah 53:12","Psalm 22:1"]),
+        p("luke", "Luke 23:26–49", ["Hosea 10:8","Psalm 31:5"]),
+        p("john", "John 19:16–37", ["Psalm 22:18","Exodus 12:46","Numbers 9:12","Psalm 34:20","Zechariah 12:10"])
       ]
     },
     {
@@ -2088,7 +2100,7 @@ var GOSPEL_TIMELINE = (function () {
       year: 30.3168,
       when: "Friday, the ninth hour",
       summary: "At the ninth hour Jesus cries out in Aramaic the opening of Psalm 22. Some standing there think he is calling Elijah and offer him sour wine.",
-      passages: [p("matthew", "Matthew 27:46–49"), p("mark", "Mark 15:34–36")]
+      passages: [p("matthew", "Matthew 27:46–49", ["Psalm 22:1"]), p("mark", "Mark 15:34–36", ["Psalm 22:1"])]
     },
     {
       id: "i-thirst",
@@ -2118,7 +2130,7 @@ var GOSPEL_TIMELINE = (function () {
       year: 30.3204,
       when: "Friday, from the cross",
       summary: "Jesus cries out with a loud voice and commits his spirit into the Father's hands. Having said this, he breathes his last.",
-      passages: [p("luke", "Luke 23:46")]
+      passages: [p("luke", "Luke 23:46", ["Psalm 31:5"])]
     },
     {
       id: "veil",
@@ -2131,7 +2143,7 @@ var GOSPEL_TIMELINE = (function () {
       passages: [
         p("matthew", "Matthew 27:51–54"),
         p("mark", "Mark 15:38–39"),
-        p("luke", "Luke 23:45–47")
+        p("luke", "Luke 23:45–47", ["Psalm 31:5"])
       ]
     },
     {
@@ -2280,7 +2292,7 @@ var GOSPEL_TIMELINE = (function () {
       when: "Jerusalem",
       summary: "Peter says the place Judas left must be filled by someone who was with them from the baptism of John until the ascension. The company proposes Joseph called Barsabas, and Matthias. They pray, cast lots, and Matthias is numbered with the eleven.",
       note: "The lot is the last choice of this kind in Acts. The story then turns to the Spirit.",
-      passages: [p("acts", "Acts 1:15–26")]
+      passages: [p("acts", "Acts 1:15–26", ["Psalm 69:25","Psalm 109:8"])]
     },
     {
       id: "pentecost",
@@ -2290,7 +2302,7 @@ var GOSPEL_TIMELINE = (function () {
       year: 31.05,
       when: "Pentecost, c. AD 30",
       summary: "On the day of Pentecost a sound like a violent wind fills the house, and what looks like fire rests on each of them. They speak in other languages, and visitors from many nations hear the great things of God in their own tongues. Peter says that Jesus, whom they crucified, God has made both Lord and Christ. About three thousand people are baptized.",
-      passages: [p("acts", "Acts 2:1–41")]
+      passages: [p("acts", "Acts 2:1–41", ["Joel 2:28–32","Psalm 16:8–11","Psalm 110:1"])]
     },
     {
       id: "common-life",
@@ -2310,7 +2322,7 @@ var GOSPEL_TIMELINE = (function () {
       year: 31.2,
       when: "The temple",
       summary: "Peter and John meet a man lame from birth at the temple gate called Beautiful. Peter says he has no silver or gold, and in the name of Jesus tells him to walk. The man goes into the temple walking and praising God. Peter tells the crowd to repent and turn.",
-      passages: [p("acts", "Acts 3:1–26")]
+      passages: [p("acts", "Acts 3:1–26", ["Deuteronomy 18:15","Deuteronomy 18:18–19","Genesis 22:18","Genesis 26:4","Genesis 28:14"])]
     },
     {
       id: "first-council",
@@ -2320,7 +2332,7 @@ var GOSPEL_TIMELINE = (function () {
       year: 31.28,
       when: "Jerusalem",
       summary: "The priests and the Sadducees arrest them for announcing the resurrection in Jesus. The council orders them not to speak in that name. They answer that the council must judge whether they should listen to men rather than to God, and they go back to their friends. The company prays for boldness, and the place is shaken.",
-      passages: [p("acts", "Acts 4:1–31")]
+      passages: [p("acts", "Acts 4:1–31", ["Psalm 118:22","Psalm 2:1–2"])]
     },
     {
       id: "barnabas-field",
@@ -2382,7 +2394,7 @@ var GOSPEL_TIMELINE = (function () {
       when: "c. AD 33",
       summary: "Stephen does great wonders, and men from the synagogue of the Freedmen stir up the people against him. Before the council he retells the story of Israel and says they have always resisted the Holy Spirit. They rush him out of the city and stone him. He asks the Lord Jesus to receive his spirit and not to hold this sin against them. The witnesses lay their clothes at the feet of a young man named Saul.",
       note: "Acts does not date Stephen's death. It is set here a few years after Pentecost, before Saul leaves for Damascus.",
-      passages: [p("acts", "Acts 6:8–7:60")]
+      passages: [p("acts", "Acts 6:8–7:60", ["Genesis 12:1","Genesis 15:14","Exodus 3:12","Exodus 1:5","Exodus 2:14","Exodus 3:6","Exodus 3:15","Exodus 3:5","Exodus 3:7–8","Exodus 3:10","Deuteronomy 18:15","Exodus 32:1","Exodus 32:23","Amos 5:25–27","Isaiah 66:1–2"])]
     },
     {
       id: "saul-ravages",
@@ -2413,7 +2425,7 @@ var GOSPEL_TIMELINE = (function () {
       when: "The road to Gaza",
       summary: "An angel sends Philip to the desert road. He meets an Ethiopian official of the queen, riding home and reading Isaiah. Philip begins from that passage and tells him the good news of Jesus. The man asks to be baptized, and Philip baptizes him.",
       note: "The NKJV includes the official's confession in Acts 8:37. A footnote records that the earliest manuscripts, and many later ones, omit that verse.",
-      passages: [p("acts", "Acts 8:26–40")]
+      passages: [p("acts", "Acts 8:26–40", ["Isaiah 53:7–8"])]
     },
     {
       id: "damascus",
@@ -2548,7 +2560,7 @@ var GOSPEL_TIMELINE = (function () {
       year: 47.3,
       when: "Pisidian Antioch",
       summary: "John Mark leaves them at Perga and returns to Jerusalem. In the synagogue at Pisidian Antioch, Paul tells how God brought Israel a Savior in Jesus, raised him, and offers forgiveness through him. Many Gentiles believe. Jewish leaders incite the city, and Paul and Barnabas shake the dust from their feet and go on.",
-      passages: [p("acts", "Acts 13:13–52")]
+      passages: [p("acts", "Acts 13:13–52", ["Psalm 89:20","1 Samuel 13:14","Psalm 2:7","Isaiah 55:3","Psalm 16:10","Habakkuk 1:5","Isaiah 49:6"])]
     },
     {
       id: "lystra",
@@ -2579,7 +2591,7 @@ var GOSPEL_TIMELINE = (function () {
       when: "c. AD 49",
       summary: "Some men come from Judea teaching that Gentile believers must be circumcised. Paul and Barnabas dispute with them and go up to Jerusalem. Peter says God gave the Holy Spirit to the Gentiles and made no distinction. James proposes a letter asking them to keep away from idolatry, from sexual immorality, and from meat that still has the blood. The church sends Judas and Silas to Antioch with the letter, and the people rejoice.",
       note: "Paul's letter to the Galatians also tells of a meeting in Jerusalem. Whether it is this council or an earlier visit is disputed. That letter is not on this page.",
-      passages: [p("acts", "Acts 15:1–35")]
+      passages: [p("acts", "Acts 15:1–35", ["Amos 9:11–12"])]
     },
     {
       id: "sharp-parting",
@@ -2722,7 +2734,7 @@ var GOSPEL_TIMELINE = (function () {
       year: 57.7,
       when: "Jerusalem to Caesarea",
       summary: "Before the council Paul says he is on trial for the hope of the resurrection of the dead. Pharisees and Sadducees fall into a dispute. That night the Lord stands by him and says he must bear witness in Rome also. More than forty men vow not to eat until they have killed him. His nephew warns the commander, and soldiers take Paul by night to the governor Felix in Caesarea.",
-      passages: [p("acts", "Acts 22:30–23:35")]
+      passages: [p("acts", "Acts 22:30–23:35", ["Exodus 22:28"])]
     },
     {
       id: "before-felix",
@@ -2774,7 +2786,7 @@ var GOSPEL_TIMELINE = (function () {
       when: "Rome, c. AD 60–62",
       summary: "After three months they sail on another Alexandrian ship. Believers from Rome meet them at the Forum of Appius and at Three Inns, and Paul thanks God and takes courage. He is allowed to live by himself with the soldier who guards him. He calls the Jewish leaders and explains the kingdom of God and Jesus from the Law and the Prophets. Some are persuaded and some are not. For two whole years he stays in his own rented house, welcoming all who come, preaching the kingdom of God and teaching about the Lord Jesus Christ with all boldness, and no one stops him.",
       note: "Acts ends here. It does not tell of Paul's death. Letters are often placed in these two years. They are not on this page yet.",
-      passages: [p("acts", "Acts 28:11–31")]
+      passages: [p("acts", "Acts 28:11–31", ["Isaiah 6:9–10"])]
     }
   ];
 

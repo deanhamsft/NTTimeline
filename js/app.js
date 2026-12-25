@@ -218,7 +218,12 @@
 
   function hitQuery(ev) {
     if (!state.query) return true;
-    var blob = [ev.title, ev.summary, ev.when, ev.note || ""].concat(ev.passages.map(function (p) { return p.ref; })).join("\n").toLowerCase();
+    var cites = [];
+    ev.passages.forEach(function (p) {
+      cites.push(p.ref);
+      (p.cross || []).forEach(function (cite) { cites.push(cite); });
+    });
+    var blob = [ev.title, ev.summary, ev.when, ev.note || ""].concat(cites).join("\n").toLowerCase();
     return blob.indexOf(state.query) !== -1;
   }
 
@@ -265,18 +270,109 @@
   }
 
   /* Blue Letter Bible verse id: book base + (chapter - 1) * 1000 + verse.
-     John 1:1 is /nkjv/jhn/1/1/s_998001. A range opens on its first verse. */
-  var BLB_BOOKS = {
-    matthew: { code: "mat", base: 930000 },
-    mark: { code: "mar", base: 958000 },
-    luke: { code: "luk", base: 974000 },
-    john: { code: "jhn", base: 998000 },
-    acts: { code: "act", base: 1019000 }
-  };
+     Genesis 1:1 is s_1001. John 1:1 is /nkjv/jhn/1/1/s_998001.
+     A range opens on its first verse. */
+  var BLB_CANON = [
+    ["Genesis", "gen", 50], ["Exodus", "exo", 40], ["Leviticus", "lev", 27],
+    ["Numbers", "num", 36], ["Deuteronomy", "deu", 34], ["Joshua", "jos", 24],
+    ["Judges", "jdg", 21], ["Ruth", "rut", 4], ["1 Samuel", "1sa", 31],
+    ["2 Samuel", "2sa", 24], ["1 Kings", "1ki", 22], ["2 Kings", "2ki", 25],
+    ["1 Chronicles", "1ch", 29], ["2 Chronicles", "2ch", 36], ["Ezra", "ezr", 10],
+    ["Nehemiah", "neh", 13], ["Esther", "est", 10], ["Job", "job", 42],
+    ["Psalms", "psa", 150], ["Proverbs", "pro", 31], ["Ecclesiastes", "ecc", 12],
+    ["Song of Solomon", "sng", 8], ["Isaiah", "isa", 66], ["Jeremiah", "jer", 52],
+    ["Lamentations", "lam", 5], ["Ezekiel", "eze", 48], ["Daniel", "dan", 12],
+    ["Hosea", "hos", 14], ["Joel", "joe", 3], ["Amos", "amo", 9],
+    ["Obadiah", "oba", 1], ["Jonah", "jon", 4], ["Micah", "mic", 7],
+    ["Nahum", "nah", 3], ["Habakkuk", "hab", 3], ["Zephaniah", "zep", 3],
+    ["Haggai", "hag", 2], ["Zechariah", "zec", 14], ["Malachi", "mal", 4],
+    ["Matthew", "mat", 28], ["Mark", "mar", 16], ["Luke", "luk", 24],
+    ["John", "jhn", 21], ["Acts", "act", 28], ["Romans", "rom", 16],
+    ["1 Corinthians", "1co", 16], ["2 Corinthians", "2co", 13], ["Galatians", "gal", 6],
+    ["Ephesians", "eph", 6], ["Philippians", "phl", 4], ["Colossians", "col", 4],
+    ["1 Thessalonians", "1th", 5], ["2 Thessalonians", "2th", 3],
+    ["1 Timothy", "1ti", 6], ["2 Timothy", "2ti", 4], ["Titus", "tit", 3],
+    ["Philemon", "phm", 1], ["Hebrews", "heb", 13], ["James", "jas", 5],
+    ["1 Peter", "1pe", 5], ["2 Peter", "2pe", 3], ["1 John", "1jn", 5],
+    ["2 John", "2jn", 1], ["3 John", "3jn", 1], ["Jude", "jud", 1],
+    ["Revelation", "rev", 22]
+  ];
+  var BLB_BOOKS = {};
+  var BLB_NAMES = [];
+  var BLB_BY_GOSPEL = {};
+  (function () {
+    var base = 1000;
+    BLB_CANON.forEach(function (row) {
+      BLB_BOOKS[row[0].toLowerCase()] = { name: row[0], code: row[1], chapters: row[2], base: base };
+      base += row[2] * 1000;
+    });
+    BLB_BOOKS.psalm = BLB_BOOKS.psalms;
+    BLB_BOOKS["song of songs"] = BLB_BOOKS["song of solomon"];
+    BLB_NAMES = Object.keys(BLB_BOOKS).sort(function (a, b) { return b.length - a.length; });
+    BLB_BY_GOSPEL = {
+      matthew: BLB_BOOKS.matthew,
+      mark: BLB_BOOKS.mark,
+      luke: BLB_BOOKS.luke,
+      john: BLB_BOOKS.john,
+      acts: BLB_BOOKS.acts
+    };
+    if (BLB_BOOKS.matthew.base !== 930000 || BLB_BOOKS.john.base !== 998000 || BLB_BOOKS.acts.base !== 1019000) {
+      throw new Error("Bible link index is out of date");
+    }
+  })();
 
   function blbUrl(book, chapter, verse) {
     var id = book.base + (chapter - 1) * 1000 + verse;
     return "https://www.blueletterbible.org/nkjv/" + book.code + "/" + chapter + "/" + verse + "/s_" + id;
+  }
+
+  function normalizeCite(ref) {
+    return String(ref)
+      .replace(/[\u2013\u2014]/g, "-")
+      .replace(/\s+/g, " ")
+      .trim()
+      .replace(/^(?:III|iii)\s+/, "3 ")
+      .replace(/^(?:II|ii)\s+/, "2 ")
+      .replace(/^(?:I|i)\s+(?=[A-Za-z])/, "1 ");
+  }
+
+  function parseScripture(ref) {
+    var text = normalizeCite(ref);
+    var lower = text.toLowerCase();
+    var book = null;
+    var name = "";
+    for (var i = 0; i < BLB_NAMES.length; i++) {
+      name = BLB_NAMES[i];
+      if (lower.indexOf(name) !== 0) continue;
+      var next = lower.charAt(name.length);
+      if (next && next !== " " && next !== ".") continue;
+      book = BLB_BOOKS[name];
+      break;
+    }
+    if (!book) return null;
+    var rest = text.slice(name.length).replace(/^[\s.]+/, "");
+    var m = rest.match(/^(\d+)\s*(?::\s*(\d+))?/);
+    if (!m) return null;
+    var chapter;
+    var verse;
+    if (m[2]) {
+      chapter = +m[1];
+      verse = +m[2];
+    } else if (book.chapters === 1) {
+      chapter = 1;
+      verse = +m[1];
+    } else {
+      chapter = +m[1];
+      verse = 1;
+    }
+    if (chapter < 1 || chapter > book.chapters || verse < 1) return null;
+    return { book: book, chapter: chapter, verse: verse };
+  }
+
+  function scriptureUrl(ref) {
+    var parsed = parseScripture(ref);
+    if (!parsed) return "";
+    return blbUrl(parsed.book, parsed.chapter, parsed.verse);
   }
 
   function refStart(ref) {
@@ -286,7 +382,9 @@
   }
 
   function passageUrl(gospel, ref) {
-    var book = BLB_BOOKS[gospel];
+    var url = scriptureUrl(ref);
+    if (url) return url;
+    var book = BLB_BY_GOSPEL[gospel];
     var start = refStart(ref);
     if (!book || !start) return "";
     return blbUrl(book, start.chapter, start.verse);
@@ -311,11 +409,10 @@
       return "\u0000L" + (slots.length - 1) + "\u0000";
     });
     var html = esc(marked).replace(
-      /\b(Matthew|Mark|Luke|John|Acts)(?:\s+at)?\s+(\d+)(?::(\d+))?(?:\s*[-\u2013\u2014]\s*(\d+)(?::(\d+))?)?/g,
-      function (match, name, ch, vs) {
-        var book = BLB_BOOKS[name.toLowerCase()];
-        if (!book) return match;
-        var url = blbUrl(book, +ch, vs ? +vs : 1);
+      /\b((?:(?:[1-3]|I{1,3})\s+)?(?:Song of Songs|Song of Solomon|[A-Za-z][a-z]+))(?:\s+at)?\s+\d+(?::\d+)?(?:\s*[-\u2013\u2014]\s*(?:\d+:)?\d+)?/g,
+      function (match) {
+        var url = scriptureUrl(match.replace(/\s+at(?=\s+\d)/i, ""));
+        if (!url) return match;
         return '<a class="cite" href="' + url + '" target="_blank" rel="noopener noreferrer">' + match + "</a>";
       }
     );
@@ -958,6 +1055,17 @@
     if (back && back.tabIndex === 0) back.focus();
   }
 
+  function crossHtml(cross) {
+    if (!cross || !cross.length) return "";
+    var items = cross.map(function (ref) {
+      var url = scriptureUrl(ref);
+      var label = esc(ref);
+      if (!url) return "<li>" + label + "</li>";
+      return '<li><a class="cross-ref" href="' + url + '" target="_blank" rel="noopener noreferrer">' + label + "</a></li>";
+    }).join("");
+    return '<p class="cross-kicker">Crossreference</p><ul class="cross-refs">' + items + "</ul>";
+  }
+
   function renderDrawer(ev) {
     var era = eraById[ev.era];
     var passages = ev.passages.slice().sort(function (a, b) {
@@ -965,9 +1073,12 @@
     });
     var links = passages.map(function (p) {
       var g = GOSPELS.filter(function (item) { return item.id === p.gospel; })[0];
-      return '<a class="passage" href="' + passageUrl(p.gospel, p.ref) + '" target="_blank" rel="noopener noreferrer">' +
+      return '<div class="passage-block">' +
+        '<a class="passage" href="' + passageUrl(p.gospel, p.ref) + '" target="_blank" rel="noopener noreferrer">' +
         '<i class="pip on" style="--pip:' + g.color + '">' + g.short + "</i>" +
-        '<span class="ref">' + esc(p.ref) + '</span><span class="ext">NKJV</span></a>';
+        '<span class="ref">' + esc(p.ref) + '</span><span class="ext">NKJV</span></a>' +
+        crossHtml(p.cross) +
+        "</div>";
     }).join("");
     var leaf = leafFor(ev);
     var credit = window.MANUSCRIPT_CREDIT;

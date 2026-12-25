@@ -786,7 +786,7 @@ input[type="range"] {
   text-underline-offset: 0.15em;
 }
 
-.cite:hover { color: #241c14; }
+.cite:hover, .cross-ref:hover { color: #241c14; }
 
 .note {
   margin: 0 0 18px;
@@ -829,6 +829,35 @@ input[type="range"] {
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: #8a6232;
+}
+
+.cross-kicker {
+  margin: 0;
+  padding: 0 2px 2px 34px;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #6d6256;
+}
+
+.cross-refs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+  list-style: none;
+  margin: 0;
+  padding: 0 2px 8px 34px;
+}
+
+.cross-refs li {
+  font-size: 14.5px;
+  line-height: 1.45;
+}
+
+.cross-ref {
+  color: #7a3e32;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.15em;
 }
 
 .center-btn {
