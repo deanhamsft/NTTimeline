@@ -1063,7 +1063,7 @@
       if (!url) return "<li>" + label + "</li>";
       return '<li><a class="cross-ref" href="' + url + '" target="_blank" rel="noopener noreferrer">' + label + "</a></li>";
     }).join("");
-    return '<p class="cross-kicker">Crossreference</p><ul class="cross-refs">' + items + "</ul>";
+    return '<p class="cross-kicker">Cross-reference</p><ul class="cross-refs">' + items + "</ul>";
   }
 
   function renderDrawer(ev) {
