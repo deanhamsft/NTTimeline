@@ -804,6 +804,20 @@ input[type="range"] {
   color: #6d6256;
 }
 
+.find-fig {
+  margin: 0 0 16px;
+}
+
+.find-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+  background: #2a241c;
+}
+
+.find-fig .ms-note { margin: 8px 0 0; }
+
 .drawer-body h3 {
   margin: 18px 0 8px;
   font-size: 12px;

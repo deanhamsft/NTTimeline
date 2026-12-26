@@ -233,6 +233,23 @@
     });
   }
 
+  function bandFor(ev) {
+    var figure = ev.figure;
+    if (figure && figure.src) {
+      return {
+        src: figure.src,
+        alt: figure.alt || "",
+        credit: figure.credit || "",
+        href: figure.href || "",
+        license: figure.license || "",
+        licenseHref: figure.licenseHref || ""
+      };
+    }
+    var leaf = leafFor(ev);
+    if (!leaf) return null;
+    return { src: leaf.src, alt: "", leaf: leaf, manuscript: true };
+  }
+
   function leafFor(ev) {
     var leaves = window.MANUSCRIPT_LEAVES;
     if (!leaves || !ev.passages || !ev.passages[0]) return null;
@@ -480,15 +497,15 @@
       card.dataset.tier = String(ev.tier);
       card.dataset.era = ev.era;
       card.style.setProperty("--era", era.color);
-      var leaf = leafFor(ev);
-      if (leaf) {
+      var band = bandFor(ev);
+      if (band) {
         var img = document.createElement("img");
         img.className = "event-ms";
-        img.alt = "";
+        img.alt = band.alt || "";
         img.width = 560;
         img.height = 220;
         img.decoding = "async";
-        img.src = leaf.src;
+        img.src = band.src;
         img.addEventListener("pointerenter", function (e) {
           if (e.pointerType === "touch") return;
           showMsPop(img);
@@ -1080,14 +1097,25 @@
         crossHtml(p.cross) +
         "</div>";
     }).join("");
-    var leaf = leafFor(ev);
+    var band = bandFor(ev);
     var credit = window.MANUSCRIPT_CREDIT;
     var msNote = "";
-    if (leaf && credit) {
+    var findHtml = "";
+    if (band && band.manuscript && credit) {
       msNote =
-        '<p class="ms-note">' + esc(credit.name) + ", " + esc(leaf.label) + ". " +
+        '<p class="ms-note">' + esc(credit.name) + ", " + esc(band.leaf.label) + ". " +
         esc(credit.detail) + '. <a class="cite" href="' + esc(credit.href) +
         '" target="_blank" rel="noopener noreferrer">Facsimile</a></p>';
+    } else if (band) {
+      var source = band.href
+        ? ' <a class="cite" href="' + esc(band.href) + '" target="_blank" rel="noopener noreferrer">Source</a>'
+        : "";
+      var license = band.licenseHref
+        ? ' <a class="cite" href="' + esc(band.licenseHref) + '" target="_blank" rel="noopener noreferrer">' + esc(band.license) + "</a>"
+        : "";
+      findHtml =
+        '<figure class="find-fig"><img class="find-photo" src="' + esc(band.src) + '" alt="' + esc(band.alt) + '">' +
+        '<figcaption class="ms-note">' + esc(band.credit) + source + license + "</figcaption></figure>";
     }
     drawerBody.style.setProperty("--era", era.color);
     drawerBody.innerHTML =
@@ -1095,6 +1123,7 @@
       '<h2 id="drawer-title">' + esc(ev.title) + "</h2>" +
       '<p class="kind">' + KIND[ev.tier] + "</p>" +
       '<div class="pips">' + pipsHtml(ev) + "</div>" +
+      findHtml +
       '<p class="drawer-summary">' + linkifyRefs(ev.summary) + "</p>" +
       (ev.note ? '<p class="note">' + linkifyRefs(ev.note) + "</p>" : "") +
       "<h3>Passages in the NKJV</h3>" +

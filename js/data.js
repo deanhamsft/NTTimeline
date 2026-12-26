@@ -12,6 +12,8 @@
    of p(), for example p("matthew", "Matthew 1:18–25", ["Isaiah 7:14"]).
    It is shown under that passage. Textual notes are not included.
    An outside link in a summary or note is written [words](https://example.com).
+   A find may set `figure` to a picture of that find. The picture replaces the
+   manuscript band on the card and in the summary.
    Acts years follow a common chronology that keeps the crucifixion in AD 30. */
 var GOSPEL_TIMELINE = (function () {
   function p(gospel, ref, cross) {
@@ -218,6 +220,23 @@ var GOSPEL_TIMELINE = (function () {
       passages: [p("luke", "Luke 1:57–80")]
     },
     {
+      id: "quirinius",
+      title: "Quirinius orders a census",
+      tier: 2,
+      era: "infancy",
+      year: -1.4,
+      when: "Beirut, early first century",
+      figure: {
+        src: "img/finds/quirinius-stone.jpg",
+        alt: "Lower part of a Latin tombstone from Beirut, on display in Venice",
+        credit: "Photograph by Jona Lendering of the lower part of the stone, in the Venice National Archaeological Museum. Dedicated to the public domain. Cropped for this page.",
+        href: "https://web.archive.org/web/20190827114052/https://www.livius.org/pictures/lebanon/beirut-berytus/beirut-tombstone-of-q-aemilius-secundus/"
+      },
+      summary: "The tombstone of Quintus Aemilius Secundus, a Roman officer, says that he served the deified Augustus under Publius Sulpicius Quirinius, legate of Caesar in Syria. By Quirinius's order he took a census of the city of Apamea: 117,000 citizens. Sent by Quirinius, he also took an Ituraean fort on Mount Lebanon. The stone is associated with Beirut and is kept in Venice.",
+      note: "The photograph is the lower part of the stone, found in Venice in 1880 and used for a time as a window sill. The lines that name Quirinius, and his order for the census, stand above what survives here. They are known from a copy made in 1674, and the lower part confirmed that copy. The census on the stone is of Apamea in Syria, not of Judea, and the stone does not date it. It shows that Quirinius, as legate of Syria, ordered a census of a Syrian city. It does not show that Luke's enrollment fell in 2 BC, or while Herod was alive. Josephus describes a census of Judea when Archelaus was removed, usually placed in AD 6, and Acts 5:37 shows that Luke also knows a later census. This card stands beside the birth. The year on the path is not the date of the stone.",
+      passages: [p("luke", "Luke 2:1–2")]
+    },
+    {
       id: "nativity",
       title: "Jesus is born in Bethlehem",
       tier: 0,
@@ -258,6 +277,26 @@ var GOSPEL_TIMELINE = (function () {
       passages: [p("luke", "Luke 2:22–38", ["Exodus 13:2","Exodus 13:12","Exodus 13:15","Leviticus 12:8"])]
     },
     {
+      id: "herod-coin",
+      title: "A coin of King Herod",
+      tier: 2,
+      era: "infancy",
+      year: -0.56,
+      when: "Early in Herod's reign",
+      figure: {
+        src: "img/finds/herod-coin.jpg",
+        alt: "Bronze coin with a helmet between palm branches, and a tripod with a Greek legend",
+        credit: "Photograph by Reinhard Saczewski for the Münzkabinett, Staatliche Museen zu Berlin. Marked public domain by the museum. Cropped for this page.",
+        href: "https://commons.wikimedia.org/wiki/File:Iudaea-_Herodes_-_M%C3%BCnzkabinett,_Berlin_-_5514268.jpg"
+      },
+      summary: "Bronze coins from the start of Herod's reign are inscribed in Greek, \"of King Herod.\" This one has a helmet between two palm branches, and a tripod on the other side. It is marked year 3. There is no portrait.",
+      note: "The Berlin cabinet dates this piece about 40–37 BC and places the mint at Samaria, before Herod held Jerusalem. The year numeral has been read as his third year as king, and also as his third year as tetrarch. The legend names him king. It does not date his death. This page follows the view that he died in 1 BC. At Herodium, the place Josephus gives as his burial, a mausoleum found in 2007 has no inscription naming Herod, so the bones are not identified as his. The verses below name Herod king of Judea. This card stands beside the magi.",
+      passages: [
+        p("matthew", "Matthew 2:1"),
+        p("luke", "Luke 1:5")
+      ]
+    },
+    {
       id: "magi",
       title: "The magi worship the child",
       tier: 0,
@@ -289,6 +328,25 @@ var GOSPEL_TIMELINE = (function () {
       passages: [p("matthew", "Matthew 2:16–18", ["Jeremiah 31:15"])]
     },
     {
+      id: "archelaus-coin",
+      title: "A coin of Herod Archelaus",
+      tier: 2,
+      era: "infancy",
+      year: 0.2,
+      when: "Judea, after Herod",
+      figure: {
+        src: "img/finds/archelaus-coin.jpg",
+        alt: "Bronze coin with a double cornucopia and a galley",
+        credit: "Photograph by Classical Numismatic Group. Licensed CC BY-SA 2.5. Cropped for this page.",
+        href: "https://commons.wikimedia.org/wiki/File:Herod_Archelaus.jpg",
+        license: "CC BY-SA 2.5",
+        licenseHref: "https://creativecommons.org/licenses/by-sa/2.5/deed.en"
+      },
+      summary: "Bronze coins of Herod's son Archelaus are inscribed \"of Herod the ethnarch.\" One side has a double cornucopia. The other has a galley, with the title beneath it. Augustus made Archelaus ethnarch of Judea, not king.",
+      note: "The title matches the rank Josephus records. Matthew says Joseph, coming back from Egypt, was afraid to settle in Judea because Archelaus was reigning in place of his father. The letters on this specimen are worn. The coins do not date Herod's death. This card stands beside the family's return.",
+      passages: [p("matthew", "Matthew 2:22")]
+    },
+    {
       id: "return",
       title: "The family returns to Nazareth",
       tier: 1,
@@ -307,6 +365,42 @@ var GOSPEL_TIMELINE = (function () {
       when: "Age twelve · Passover, AD 11",
       summary: "At twelve, Jesus stays behind in Jerusalem after Passover. On the third day his parents find him among the teachers, listening and asking questions. He goes home with them to Nazareth.",
       passages: [p("luke", "Luke 2:41–52")]
+    },
+    {
+      id: "philip-coin",
+      title: "A coin of Philip the tetrarch",
+      tier: 2,
+      era: "jordan",
+      year: 26.46,
+      when: "Caesarea Philippi, year 34",
+      figure: {
+        src: "img/finds/philip-coin.jpg",
+        alt: "Bronze coin with the head of Tiberius and a temple dated year 34",
+        credit: "Photograph by Classical Numismatic Group. Licensed CC BY-SA 2.5. Cropped for this page.",
+        href: "https://commons.wikimedia.org/wiki/File:Tiberius_of_a_coin_by_Herod_Philip.jpg",
+        license: "CC BY-SA 2.5",
+        licenseHref: "https://creativecommons.org/licenses/by-sa/2.5/deed.en"
+      },
+      summary: "Philip, tetrarch of Iturea and Trachonitis, minted at Caesarea Philippi, the city he founded. This coin shows the bare head of Tiberius and a temple of four columns. The date in the temple is year 34. The reverse legend is read as \"in the time of Philip, tetrarch and founder.\"",
+      note: "On this specimen the letters around the temple are worn. The reading is that of the type, Roman Provincial Coinage I 4948. Counted from the usual date of Herod's death, year 34 falls about AD 30. This page dates that death later, and the coin is not used here to settle the year. Luke names Philip when John begins to preach. Philip ruled until about AD 34. This card stands there.",
+      passages: [p("luke", "Luke 3:1")]
+    },
+    {
+      id: "lysanias",
+      title: "An inscription of Lysanias",
+      tier: 2,
+      era: "jordan",
+      year: 26.48,
+      when: "Abila, reign of Tiberius",
+      figure: {
+        src: "img/finds/lysanias-inscription.jpg",
+        alt: "Published copy of a Greek inscription naming Lysanias the tetrarch",
+        credit: "Published copy of the inscription, from R. Savignac, Revue Biblique 9 (1912). Public domain. Cropped for this page.",
+        href: "https://commons.wikimedia.org/wiki/File:Lysanias_Inscripton.png"
+      },
+      summary: "A Greek dedication at Abila, in Abilene northwest of Damascus, names Lysanias the tetrarch. His freedman Nymphaeus records that he built a road and a temple and planted orchards, for the salvation of the lords Augusti.",
+      note: "The band is a copy published by R. Savignac in 1912, not a photograph of the rock. An earlier copy, made in the eighteenth century, preserves less of the text. The plural Augusti is usually read as Tiberius and Livia, which would place the inscription between AD 14 and Livia's death in AD 29. Other imperial pairs have been proposed, so the date is not certain. Either reading names a tetrarch Lysanias at Abila after the Lysanias killed in 36 BC. Luke names Lysanias tetrarch of Abilene when John begins to preach. This card stands there.",
+      passages: [p("luke", "Luke 3:1")]
     },
     {
       id: "john-preaches",
@@ -869,6 +963,27 @@ var GOSPEL_TIMELINE = (function () {
         p("matthew", "Matthew 10:1–11:1", ["Micah 7:6"]),
         p("mark", "Mark 6:7–13"),
         p("luke", "Luke 9:1–6")
+      ]
+    },
+    {
+      id: "antipas-coin",
+      title: "A coin of Herod Antipas",
+      tier: 2,
+      era: "galilee",
+      year: 29.064,
+      when: "Tiberias, late in his reign",
+      figure: {
+        src: "img/finds/antipas-coin.jpg",
+        alt: "Bronze coin of Herod Antipas with a palm branch and a worn Greek legend",
+        credit: "Photograph by the American Numismatic Society, accession 1944.100.62830. Marked public domain. Cropped for this page.",
+        href: "https://commons.wikimedia.org/wiki/File:Bronze_Coin_of_Herod_Antipas,_Tiberias,_4_BCE%E2%80%9339._1944.100.62830_(Obverse).jpg"
+      },
+      summary: "Herod Antipas, tetrarch of Galilee, minted bronze coins at Tiberias, the city he founded. This one has a palm branch. The society's record reads the legend as Herod the tetrarch, year 43. The other side names Gaius Caesar.",
+      note: "The letters on this side are corroded. The reading is the museum record of this coin, not a guess from the photograph. Year 43 and the name of Gaius place the piece at the end of his reign, after John was killed. It still names the tetrarch who had John beheaded. It does not show that this coin was in his palace, and it does not fix the year Herod the Great died. This card stands beside John's death.",
+      passages: [
+        p("matthew", "Matthew 14:1"),
+        p("mark", "Mark 6:14"),
+        p("luke", "Luke 9:7")
       ]
     },
     {
@@ -1555,6 +1670,29 @@ var GOSPEL_TIMELINE = (function () {
       passages: [p("matthew", "Matthew 22:1–14")]
     },
     {
+      id: "tiberius-denarius",
+      title: "A denarius of Tiberius",
+      tier: 2,
+      era: "passion",
+      year: 30.2646,
+      when: "Lugdunum, reign of Tiberius",
+      figure: {
+        src: "img/finds/tiberius-denarius.jpg",
+        alt: "Silver denarius of Tiberius, with his laureate head and a seated figure",
+        credit: "Photograph by Classical Numismatic Group. Licensed CC BY-SA 2.5. Cropped for this page.",
+        href: "https://commons.wikimedia.org/wiki/File:Tiberius,_Denar,_Lyon,_CNG.jpg",
+        license: "CC BY-SA 2.5",
+        licenseHref: "https://creativecommons.org/licenses/by-sa/2.5/deed.en"
+      },
+      summary: "The ordinary silver denarius of Tiberius shows his laureate head and names him Tiberius Caesar, son of the deified Augustus. The other side names him pontifex maximus and shows a seated figure holding a branch. Coins of this type were minted at Lugdunum through his reign.",
+      note: "Mark and Luke call the coin a denarius. Matthew calls it the tribute coin. This was the silver piece of the reigning Caesar. The gospels do not name Tiberius in this scene, and the photograph is not the coin Jesus was shown. This card stands beside that question.",
+      passages: [
+        p("matthew", "Matthew 22:19–21"),
+        p("mark", "Mark 12:15–17"),
+        p("luke", "Luke 20:24–25")
+      ]
+    },
+    {
       id: "caesar",
       title: "Taxes to Caesar",
       tier: 1,
@@ -1936,6 +2074,27 @@ var GOSPEL_TIMELINE = (function () {
       passages: [p("mark", "Mark 14:51–52")]
     },
     {
+      id: "caiaphas-ossuary",
+      title: "The ossuary of Joseph Caiaphas",
+      tier: 2,
+      era: "passion",
+      year: 30.3018,
+      when: "Jerusalem, first century",
+      figure: {
+        src: "img/finds/caiaphas-ossuary.jpg",
+        alt: "Ornate limestone ossuary with a Hebrew inscription on one end, on display at the Israel Museum",
+        credit: "Photograph by BRBurton of the Israel Museum display. Dedicated to the public domain. Cropped for this page.",
+        href: "https://commons.wikimedia.org/wiki/File:Kayafa%27s_Ossuary_2.JPG"
+      },
+      summary: "In November 1990, work on a park road in the Peace Forest at North Talpiot, Jerusalem, opened a burial cave. Zvi Greenhut of the Israel Antiquities Authority recorded twelve ossuaries. One ornate box is inscribed Joseph son of Caiaphas, in two spellings. It held the bones of several people, including a man of about sixty.",
+      note: "Josephus names the high priest of these years Joseph Caiaphas. The name on the box matches. The cave held more than one person, and the inscriptions do not say which of them was the high priest. The photograph is the box on display. Matthew and John name Caiaphas at the night trial. Mark calls him only the high priest, so this card steps aside when only Mark is showing. The year on the path is that trial.",
+      passages: [
+        p("matthew", "Matthew 26:57"),
+        p("luke", "Luke 3:2"),
+        p("john", "John 18:13–14")
+      ]
+    },
+    {
       id: "night-trial",
       title: "The night trial",
       tier: 1,
@@ -1975,6 +2134,29 @@ var GOSPEL_TIMELINE = (function () {
       when: "Friday morning",
       summary: "Seeing that Jesus is condemned, Judas regrets what he has done, returns the thirty pieces of silver, and hangs himself. The priests buy a potter's field with the money.",
       passages: [p("matthew", "Matthew 27:3–10", ["Jeremiah 32:6–9"])]
+    },
+    {
+      id: "pilate-stone",
+      title: "The Pilate stone",
+      tier: 2,
+      era: "passion",
+      year: 30.3054,
+      when: "Caesarea, AD 26–36",
+      figure: {
+        src: "img/finds/pilate-stone.jpg",
+        alt: "Limestone block inscribed in Latin with the name Pontius Pilate, on display at the Israel Museum",
+        credit: "Photograph by BRBurton of the Israel Museum display. Dedicated to the public domain. Cropped for this page.",
+        href: "https://commons.wikimedia.org/wiki/File:Pontius_Pilate_Inscription.JPG"
+      },
+      summary: "In June 1961 an Italian expedition under Antonio Frova found a limestone block reused as a step in the theater at Caesarea. The Latin names Pontius Pilate. The word Tiberieum is on the stone. The usual restoration says that he, prefect of Judea, dedicated that building.",
+      note: "The edges are broken. Pontius Pilate and Tiberieum can be read. Prefect of Judea, and the statement that he dedicated the building, are restored from the letters that remain. The stone is now in the Israel Museum. It is the one inscription of his name that is generally accepted. It does not describe the trial. His bronze coins name Tiberius, not Pilate, so this card uses the stone. The verses below are the places the gospels name him. The year on the path is the trial, not the year the stone was cut.",
+      passages: [
+        p("matthew", "Matthew 27:2"),
+        p("mark", "Mark 15:1"),
+        p("luke", "Luke 23:1"),
+        p("luke", "Luke 3:1"),
+        p("john", "John 18:29")
+      ]
     },
     {
       id: "pilate",
@@ -2017,6 +2199,31 @@ var GOSPEL_TIMELINE = (function () {
         p("john", "John 19:1–16")
       ]
     },
+    /* Yehohanan's nail and the Alexamenos graffito sit on either side of
+       the crucifixion. `year` is that place in the story. The object's own
+       date is in `when` and in the note. */
+    {
+      id: "yehohanan-nail",
+      title: "Yehohanan's crucifixion nail",
+      tier: 2,
+      era: "passion",
+      year: 30.309,
+      when: "Jerusalem, before AD 70",
+      figure: {
+        src: "img/finds/yehohanan-nail.jpg",
+        alt: "Iron nail through a heel bone, on display at the Israel Museum",
+        credit: "Photograph by Gary Lee Todd of the Israel Museum display. Released to the public domain. Cropped for this page.",
+        href: "https://commons.wikimedia.org/wiki/File:Nail_%26_Heel_Bone_Only_Known_Evidence_of_Crucifixion,_Jerusalem,_1st_C._AD_(29347803498).jpg"
+      },
+      summary: "In June 1968 Vassilios Tzaferis opened a Jewish tomb at Giv'at ha-Mivtar, northeast of the Old City of Jerusalem. One ossuary bears the name Yehohanan. The right heel bone is pierced by an iron nail about 11.5 cm long. The nail is bent, with traces of wood still on it, so it stayed in the bone when the body was taken down for burial.",
+      note: "Tzaferis published the tombs in 1970 and dates the man after the turn of the era and before AD 70. Joseph Zias and Eliezer Sekeles set aside the first reconstruction in 1985: only the right heel is secure, and the nail is too short for both feet. Claims of a wooden plaque, broken legs, and nails in the arms do not hold. The ossuary shows Roman crucifixion followed by Jewish burial in Jerusalem in the gospel period. It does not name Jesus. The verses below are the crucifixion this card stands beside.",
+      passages: [
+        p("matthew", "Matthew 27:35"),
+        p("mark", "Mark 15:24"),
+        p("luke", "Luke 23:33"),
+        p("john", "John 19:18")
+      ]
+    },
     {
       id: "crucifixion",
       title: "The crucifixion",
@@ -2031,6 +2238,28 @@ var GOSPEL_TIMELINE = (function () {
         p("mark", "Mark 15:21–41", ["Isaiah 53:12","Psalm 22:1"]),
         p("luke", "Luke 23:26–49", ["Hosea 10:8","Psalm 31:5"]),
         p("john", "John 19:16–37", ["Psalm 22:18","Exodus 12:46","Numbers 9:12","Psalm 34:20","Zechariah 12:10"])
+      ]
+    },
+    {
+      id: "alexamenos",
+      title: "The Alexamenos graffito",
+      tier: 2,
+      era: "passion",
+      year: 30.3102,
+      when: "Rome, c. AD 200",
+      figure: {
+        src: "img/finds/alexamenos.jpg",
+        alt: "Drawing of the Alexamenos graffito: a donkey-headed figure on a cross, and a smaller figure with a hand raised",
+        credit: "Drawing of the graffito published in 1904, now in the public domain. Cropped for this page.",
+        href: "https://commons.wikimedia.org/wiki/File:Graffito_d%27Alexamenos.jpg"
+      },
+      summary: "Plaster from a room of the Paedagogium, a building on the Palatine Hill in Rome, shows a donkey-headed figure fixed to a cross, seen from behind, and a smaller figure with one hand raised. The Greek says that Alexamenos worships his god. The scratch was found in 1857 and is kept in the Palatine Museum. It is usually placed around AD 200.",
+      note: "The drawing is mockery, often called the earliest surviving picture of a crucified figure treated as an object of worship. It is not a witness to the day of the crucifixion. Dates proposed for it run from the late first century to the late third. This card stands beside the crucifixion because that is the scene the drawing answers. The year on the path is not the date of the plaster. The verses below are that scene.",
+      passages: [
+        p("matthew", "Matthew 27:35"),
+        p("mark", "Mark 15:24"),
+        p("luke", "Luke 23:33"),
+        p("john", "John 19:18")
       ]
     },
     {
