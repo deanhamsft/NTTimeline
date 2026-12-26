@@ -186,7 +186,7 @@ var GOSPEL_TIMELINE = (function () {
       era: "infancy",
       year: -2.1014,
       when: "November, 4 BC",
-      summary: "In Nazareth, Gabriel tells Mary she will conceive a son by the Holy Spirit and name him Jesus. He will reign on David's throne. Mary receives the promise.",
+      summary: "In Nazareth, Gabriel tells Mary she will conceive a son by the Holy Spirit and name him Jesus. He will reign on David's throne. Mary receives the promise with joy.",
       passages: [p("luke", "Luke 1:26–38")]
     },
     {
@@ -243,7 +243,7 @@ var GOSPEL_TIMELINE = (function () {
       era: "infancy",
       year: -1.3479,
       when: "August 27, 2 BC",
-      summary: "A census under Caesar Augustus takes Joseph and Mary from Nazareth to Bethlehem. There Mary gives birth to her firstborn son and lays him in a manger, because there is no room for them in the inn. We chose 27 Aug 2 BC as the date of this event based upon the work of ;The Ethical Skeptic, documented [here](https://theethicalskeptic.com/2022/02/24/a-curious-ancient-astrological-confluence/)",
+      summary: "A census under Caesar Augustus causes Joseph and Mary to travel from Nazareth to Bethlehem. There Mary gives birth to her firstborn son and lays him in a manger, because there is no room for them in the inn. We chose 27 Aug 2 BC as the date of this event based upon the work of The Ethical Skeptic, documented [here](https://theethicalskeptic.com/2022/02/24/a-curious-ancient-astrological-confluence/)",
       passages: [p("luke", "Luke 2:1–7")]
     },
     {
@@ -303,7 +303,7 @@ var GOSPEL_TIMELINE = (function () {
       era: "infancy",
       year: -0.5479,
       when: "2 BC",
-      summary: "Magi from the east follow a star to Jerusalem, then to Bethlehem, and offer gold, frankincense, and myrrh. Warned in a dream, they leave without returning to Herod.",
+      summary: "Magi from the east follow a star to Jerusalem and question Herod about the newborn king, they then travel to Bethlehem, and offer gold, frankincense, and myrrh. Warned in a dream, they leave without returning to Herod.",
       note: "Matthew does not date the visit. Herod's later order against boys two years old and under follows what he learned from the magi, so some time may have passed since the birth. A birth in 2 BC is after the usual date for Herod's death. This page follows the view that he died in 1 BC.",
       passages: [p("matthew", "Matthew 2:1–12", ["Micah 5:2"])]
     },
@@ -424,7 +424,7 @@ var GOSPEL_TIMELINE = (function () {
       era: "jordan",
       year: 27,
       when: "c. AD 27",
-      summary: "Jesus comes from Galilee and is baptized by John in the Jordan. The Spirit descends like a dove, and a voice from heaven declares him the beloved Son.",
+      summary: "Jesus comes from Galilee and is baptized by John in the Jordan. The Spirit descends like a dove, and a voice from heaven declares Him the beloved Son.",
       passages: [
         p("matthew", "Matthew 3:13–17"),
         p("mark", "Mark 1:9–11"),
@@ -448,7 +448,7 @@ var GOSPEL_TIMELINE = (function () {
       era: "jordan",
       year: 27.08,
       when: "Forty days",
-      summary: "The Spirit leads Jesus into the wilderness. He refuses to turn stones into bread, to force a spectacle at the temple, or to take the kingdoms on the tempter's terms.",
+      summary: "The Spirit leads Jesus into the wilderness. He refuses the tempters suggestion of turning stones into bread, to leap from the temple, or to take the kingdoms on the tempter's terms.",
       passages: [
         p("matthew", "Matthew 4:1–11", ["Deuteronomy 8:3","Psalm 91:11–12","Deuteronomy 6:16","Deuteronomy 6:13"]),
         p("mark", "Mark 1:12–13"),
@@ -472,7 +472,7 @@ var GOSPEL_TIMELINE = (function () {
       era: "early",
       year: 27.28,
       when: "c. AD 27",
-      summary: "At a wedding in Cana the wine runs out. Jesus turns the water in six stone jars into wine. John calls it the first of his signs, and his disciples believe.",
+      summary: "At a wedding in Cana the wine runs out. Jesus turns the water in six ceremonial stone jars into wine. John calls it the first of his signs, and his disciples believe.",
       passages: [p("john", "John 2:1–12")]
     },
     {
