@@ -7,7 +7,20 @@
 
   var GAP_BASE = 240;
   var GAP_PER = 26;
+  // Two landmarks with nothing between them need only a card's width of path.
+  // The full landmark gap would be an empty wheel once the page is zoomed in.
+  var GAP_EMPTY = 80;
+  // A gap of more than a year is a pause. The cap is the longest extra
+  // stretch, so a quiet of many years stays a short wheel when zoomed in.
+  var QUIET_PER_YEAR = 22;
+  var QUIET_CAP = 80;
   var CARD_W = { 0: 176, 1: 160, 2: 148 };
+  var NARROW_W = { 0: 158, 1: 146, 2: 134 };
+  var narrowQuery = window.matchMedia("(max-width: 720px)");
+
+  function cardWidth(tier) {
+    return (narrowQuery.matches ? NARROW_W : CARD_W)[tier];
+  }
   var NODE_S = { 0: 14, 1: 8, 2: 5 };
   var MAX_ZOOM = 6;
   // Tier-2 cards finish fading in at 2.78. Open here so every card is on the path.
@@ -87,7 +100,8 @@
     query: "",
     matches: [],
     matchCursor: 0,
-    selected: null
+    selected: null,
+    lockPanY: false
   };
 
   var anim = 0;
@@ -111,7 +125,7 @@
       var a = anchors[i];
       var b = anchors[i + 1];
       var kids = b.index - a.index - 1;
-      x += GAP_BASE + kids * GAP_PER;
+      x += kids === 0 ? GAP_EMPTY : GAP_BASE + kids * GAP_PER;
       raw.push({ index: b.index, x: x });
     }
     function rawX(index) {
@@ -135,7 +149,7 @@
       ev.baseX += quiet;
       if (n < list.length - 1) {
         var jump = list[n + 1].year - ev.year;
-        if (jump > 1) quiet += Math.min(1200, (jump - 1) * 78);
+        if (jump > 1) quiet += Math.min(QUIET_CAP, (jump - 1) * QUIET_PER_YEAR);
       }
     });
     return { worldBase: list[list.length - 1].baseX + 140 };
@@ -631,7 +645,7 @@
       var items = list.filter(function (e) { return e.side === side; });
       var lanes = [];
       function place(ev) {
-        var w = CARD_W[ev.tier];
+        var w = cardWidth(ev.tier);
         var L = ev.x - w / 2;
         var R = ev.x + w / 2;
         for (var i = 0; i < lanes.length; i++) {
@@ -696,14 +710,36 @@
       if (ev.top + h > maxBottom) maxBottom = ev.top + h;
     });
 
-    var span = shown.length ? maxBottom - minTop : 240;
-    var worldH = Math.max(stageH, span + 88);
-    var offset = 52 - minTop;
-    var bottom = maxBottom + offset;
-    if (bottom < stageH - 24) offset += (stageH - 24 - bottom) / 2;
+    var narrow = narrowQuery.matches;
+    var shortStage = stageH < 520;
+    var topGutter = shortStage ? 30 : (narrow ? 40 : 52);
+    var bottomGutter = shortStage ? 10 : 24;
+    var offset;
+    var contentBottom;
+    var fits = true;
+    if (!shown.length) {
+      offset = Math.round(stageH / 2);
+      contentBottom = offset;
+    } else {
+      offset = topGutter - minTop;
+      contentBottom = maxBottom + offset;
+      var slack = stageH - bottomGutter - contentBottom;
+      if (slack > 0) {
+        offset += slack / 2;
+        contentBottom += slack / 2;
+      } else {
+        fits = false;
+      }
+    }
+    var worldH = fits ? stageH : Math.max(stageH, contentBottom + 16);
     var spineY = offset;
     state.worldH = worldH;
     state.spineY = spineY;
+    if (!state.lockPanY && (narrow || shortStage) && worldH > stageH + 1 && shown.length) {
+      var topWorld = offset + minTop;
+      var contentH = contentBottom - topWorld;
+      state.panY = (stageH - contentH) / 2 - topWorld;
+    }
 
     world.style.width = (scale.worldBase * z) + "px";
     world.style.height = worldH + "px";
@@ -732,7 +768,7 @@
       card.classList.toggle("is-selected", state.selected === ev.id);
 
       if (placed) {
-        var left = ev.x - CARD_W[ev.tier] / 2;
+        var left = ev.x - cardWidth(ev.tier) / 2;
         var top = offset + ev.top;
         card.style.transform = "translate3d(" + left + "px," + top + "px,0)";
         var y1 = spineY;
@@ -1016,14 +1052,34 @@
     layout();
   }
 
-  function animateTo(nextZoom, baseX) {
+  function revealCardY(ev) {
+    if (!ev || ev.reveal < 0.22 || ev.top == null) return;
+    var stageH = stage.clientHeight || 0;
+    if (!stageH) return;
+    var gutter = stageH < 520 ? 30 : (narrowQuery.matches ? 40 : 48);
+    var top = state.panY + state.spineY + ev.top;
+    var bottom = top + (ev.h || 0);
+    var limit = stageH - 8;
+    if (top < gutter) state.panY += gutter - top;
+    else if (bottom > limit && ev.h < limit - gutter) state.panY -= bottom - limit;
+    state.lockPanY = true;
+    clampPan();
+    applyTransform();
+  }
+
+  function animateTo(nextZoom, baseX, opts) {
     cancelAnim();
     var target = clampZoom(nextZoom);
+    var revealId = opts && opts.revealId;
+    function settle() {
+      if (revealId) revealCardY(byId.get(revealId));
+    }
     var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce) {
       state.zoom = target;
       state.panX = usableWidth() / 2 - baseX * target;
       layout();
+      settle();
       return;
     }
     var fromZ = state.zoom;
@@ -1036,6 +1092,7 @@
       state.zoom = fromZ + (target - fromZ) * e;
       state.panX = fromX + (toX - fromX) * e;
       layout();
+      settle();
       if (t < 1) anim = requestAnimationFrame(frame);
       else anim = 0;
     }
@@ -1062,8 +1119,10 @@
     var keepSearch = document.activeElement === searchInput;
     select(id, { keepFocus: keepSearch });
     var screenX = state.panX + ev.baseX * state.zoom;
-    var inView = screenX > 150 && screenX < usableWidth() - 150;
-    if (Math.abs(z - state.zoom) > 0.04 || !inView) animateTo(z, ev.baseX);
+    var edge = narrowQuery.matches ? 64 : 150;
+    var inView = screenX > edge && screenX < usableWidth() - edge;
+    if (Math.abs(z - state.zoom) > 0.04 || !inView) animateTo(z, ev.baseX, { revealId: ev.id });
+    else revealCardY(ev);
   }
 
   function select(id, opts) {
@@ -1241,6 +1300,7 @@
       setZoom(Number(zoomSlider.value), rect.left + rect.width / 2);
     });
     document.getElementById("fit").addEventListener("click", function () {
+      state.lockPanY = false;
       animateTo(minZoom(), scale.worldBase / 2);
     });
 
@@ -1307,11 +1367,15 @@
 
     window.addEventListener("keydown", onKey);
 
+    function onResize() { measure(); layout(); }
     if (window.ResizeObserver) {
-      var ro = new ResizeObserver(function () { layout(); });
+      var ro = new ResizeObserver(onResize);
       ro.observe(stage);
     } else {
-      window.addEventListener("resize", layout);
+      window.addEventListener("resize", onResize);
+    }
+    if (narrowQuery.addEventListener) {
+      narrowQuery.addEventListener("change", onResize);
     }
   }
 
@@ -1354,6 +1418,7 @@
       try { stage.setPointerCapture(e.pointerId); } catch (err) { /* already captured */ }
     }
     if (!drag.moved) return;
+    if (Math.abs(dy) > 12) state.lockPanY = true;
     state.panX = drag.panX + dx;
     state.panY = drag.panY + dy;
     clampPan();
@@ -1430,13 +1495,13 @@
     if (e.key === "+" || e.key === "=") { setZoom(state.zoom * 1.2, mid); e.preventDefault(); }
     else if (e.key === "-" || e.key === "_") { setZoom(state.zoom / 1.2, mid); e.preventDefault(); }
     else if (e.key === "0") { animateTo(1, (rect.width / 2 - state.panX) / state.zoom); e.preventDefault(); }
-    else if (e.key === "f" || e.key === "F") { animateTo(minZoom(), scale.worldBase / 2); e.preventDefault(); }
+    else if (e.key === "f" || e.key === "F") { state.lockPanY = false; animateTo(minZoom(), scale.worldBase / 2); e.preventDefault(); }
     else if (e.key === "Home") { animateTo(Math.max(state.zoom, 1), events[0].baseX); e.preventDefault(); }
     else if (e.key === "End") { animateTo(Math.max(state.zoom, 1), events[events.length - 1].baseX); e.preventDefault(); }
     else if (e.key === "ArrowLeft") { state.panX += 140; clampPan(); applyTransform(); updateHud(); e.preventDefault(); }
     else if (e.key === "ArrowRight") { state.panX -= 140; clampPan(); applyTransform(); updateHud(); e.preventDefault(); }
-    else if (e.key === "ArrowUp") { state.panY += 80; clampPan(); applyTransform(); e.preventDefault(); }
-    else if (e.key === "ArrowDown") { state.panY -= 80; clampPan(); applyTransform(); e.preventDefault(); }
+    else if (e.key === "ArrowUp") { state.lockPanY = true; state.panY += 80; clampPan(); applyTransform(); e.preventDefault(); }
+    else if (e.key === "ArrowDown") { state.lockPanY = true; state.panY -= 80; clampPan(); applyTransform(); e.preventDefault(); }
     else if (e.key === "[" || e.key === "]") {
       var dir = e.key === "[" ? -1 : 1;
       if (!state.selected) {
@@ -1463,6 +1528,10 @@
     var stored = false;
     try { stored = localStorage.getItem("gospel-timeline-coach") === "1"; } catch (err) { stored = false; }
     coach.hidden = stored;
+    if (!stored && window.matchMedia("(pointer: coarse)").matches) {
+      var coachP = coach.querySelector("p");
+      if (coachP) coachP.textContent = "Drag to travel. Pinch to zoom. Every scene is on the path. Zoom out to see the landmarks, or the whole story.";
+    }
     layout();
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(function () { measure(); layout(); });
