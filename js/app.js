@@ -10,6 +10,8 @@
   var CARD_W = { 0: 176, 1: 160, 2: 148 };
   var NODE_S = { 0: 14, 1: 8, 2: 5 };
   var MAX_ZOOM = 6;
+  // Tier-2 cards finish fading in at 2.78. Open here so every card is on the path.
+  var OPEN_ZOOM = 2.8;
 
   var GOSPELS = [
     { id: "matthew", short: "Mt", name: "Matthew", color: "#d07a45" },
@@ -76,7 +78,7 @@
   var eraSpans = [];
 
   var state = {
-    zoom: 1,
+    zoom: OPEN_ZOOM,
     panX: 28,
     panY: 0,
     worldH: 600,
@@ -211,8 +213,13 @@
     return Math.max(minZoom(), Math.min(MAX_ZOOM, z));
   }
 
+  function isFind(ev) {
+    return !!(ev.figure && ev.figure.src);
+  }
+
   function passesGospel(ev) {
     if (state.gospel === "all") return true;
+    if (state.gospel === "finds") return isFind(ev);
     return ev.passages.some(function (p) { return p.gospel === state.gospel; });
   }
 
@@ -455,6 +462,13 @@
       btn.innerHTML = '<i class="dot" style="--dot:' + g.color + '"></i>' + g.name;
       filtersEl.appendChild(btn);
     });
+    var finds = document.createElement("button");
+    finds.type = "button";
+    finds.className = "chip";
+    finds.dataset.gospel = "finds";
+    finds.textContent = "External Evidences";
+    finds.setAttribute("aria-pressed", "false");
+    filtersEl.appendChild(finds);
 
     eras.forEach(function (era) {
       var btn = document.createElement("button");
@@ -954,9 +968,10 @@
     var waiting = events.filter(function (e) {
       return e.tier > 0 && passesGospel(e) && cardReveal(e.tier, state.zoom) < 0.5;
     }).length;
+    var noun = state.gospel === "finds" ? "find" : "scene";
     moreEl.textContent = waiting
-      ? "Zoom in — " + waiting + (waiting === 1 ? " scene is" : " scenes are") + " waiting in the gaps"
-      : "Every scene is on the path";
+      ? "Zoom in — " + waiting + " " + noun + (waiting === 1 ? " is" : "s are") + " waiting in the gaps"
+      : (state.gospel === "finds" ? "Every find is on the path" : "Every scene is on the path");
     var center = (usableWidth() / 2 - state.panX) / state.zoom;
     var current = null;
     for (var i = 0; i < eraSpans.length; i++) {
@@ -1168,8 +1183,12 @@
     });
     refreshMatches(false);
     if (booted) {
-      var book = GOSPELS.filter(function (g) { return g.id === id; })[0];
-      var name = id === "all" ? "the gospels and Acts" : (id === "acts" ? "the book of Acts" : "the Gospel of " + book.name);
+      var name = "the gospels and Acts";
+      if (id === "finds") name = "the external evidences";
+      else if (id !== "all") {
+        var book = GOSPELS.filter(function (g) { return g.id === id; })[0];
+        name = id === "acts" ? "the book of Acts" : "the Gospel of " + book.name;
+      }
       statusEl.textContent = "Showing " + name;
     }
     layout();

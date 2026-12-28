@@ -13,7 +13,7 @@ Any current browser works: Edge, Chrome, Firefox, or Safari. JavaScript must be 
 
 ## What you should see
 
-The title **The Gospel Timeline**, filters for the four gospels and Acts, and a horizontal path of landmark cards. Drag or scroll sideways to travel. Use the zoom slider, or **Whole story**, to pull back and see the full arc.
+The title **The Gospel Timeline**, filters for the four gospels and Acts, and a horizontal path with every scene on it. Drag or scroll sideways to travel. Use the zoom slider, or **Whole story**, to pull back and see the full arc.
 
 Passage links open the NKJV on Blue Letter Bible, so those need a network connection. The page itself does not.
 

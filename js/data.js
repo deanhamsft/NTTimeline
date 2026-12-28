@@ -466,6 +466,25 @@ var GOSPEL_TIMELINE = (function () {
       passages: [p("john", "John 1:35–51")]
     },
     {
+      id: "stone-jars",
+      title: "Stone jars for washing",
+      tier: 2,
+      era: "early",
+      year: 27.24,
+      when: "Judea, first century",
+      figure: {
+        src: "img/finds/stone-jars.jpg",
+        alt: "Chalkstone cups and a divided stone basin in a museum case",
+        credit: "Photograph by Bukvoed of stone vessels in the Herodian Quarter Museum, Jerusalem. Licensed CC BY 4.0. Cropped for this page.",
+        href: "https://commons.wikimedia.org/wiki/File:Jerusalem-Herodian-Quarter-634.jpg",
+        license: "CC BY 4.0",
+        licenseHref: "https://creativecommons.org/licenses/by/4.0/deed.en"
+      },
+      summary: "Jewish houses of the early first century kept vessels cut from soft limestone, from small cups to large jars. Stone was used for washing because, unlike pottery, it was not treated as able to take on ritual impurity.",
+      note: "These pieces are on display in the Herodian Quarter, the Wohl museum, in Jerusalem's Jewish Quarter. They are the kind of vessel John describes at Cana, not the six jars from that wedding. Large jars of the same chalk are known from the same period. The vessels begin early in the first century BC. In Judea they continue until the Bar Kokhba revolt, and in Galilee later still. This card stands beside the wedding at Cana. The year on the path is that wedding.",
+      passages: [p("john", "John 2:6")]
+    },
+    {
       id: "cana",
       title: "Water becomes wine at Cana",
       tier: 0,
@@ -527,6 +546,23 @@ var GOSPEL_TIMELINE = (function () {
       passages: [p("john", "John 4:46–54")]
     },
     {
+      id: "bethesda-pools",
+      title: "The pools by the Sheep Gate",
+      tier: 2,
+      era: "early",
+      year: 27.8,
+      when: "Jerusalem, before AD 70",
+      figure: {
+        src: "img/finds/bethesda-pools.jpg",
+        alt: "Excavated stone pools and later arches beside St Anne's Church in Jerusalem",
+        credit: "Photograph by Berthold Werner of the pools beside St Anne's Church. Released to the public domain. Cropped for this page.",
+        href: "https://commons.wikimedia.org/wiki/File:Jerusalem_Bethesda_BW_1.JPG"
+      },
+      summary: "Beside the Church of St Anne, near the Lion Gate, excavators found two large pools divided by a dam, with colonnades and smaller baths. A church was built over them in the Byzantine period.",
+      note: "John describes a pool near the Sheep Gate with five porticoes. The two basins, with walks around them and one across the dam, are the usual way of counting those five. No inscription on the site names it Bethesda. The arches in the photograph belong to the later church, not to the pools of John's day. Some scholars still ask whether the basins were ritual baths. This card stands beside the healing John tells there. The year on the path is that scene.",
+      passages: [p("john", "John 5:2")]
+    },
+    {
       id: "bethesda",
       title: "The man at the pool of Bethesda",
       tier: 1,
@@ -552,6 +588,25 @@ var GOSPEL_TIMELINE = (function () {
       ]
     },
     {
+      id: "theodotus",
+      title: "Theodotus builds a synagogue",
+      tier: 2,
+      era: "galilee",
+      year: 27.976,
+      when: "Jerusalem, before AD 70",
+      figure: {
+        src: "img/finds/theodotus.jpg",
+        alt: "Limestone block with a Greek inscription naming Theodotus, head of a synagogue",
+        credit: "Photograph by Andrey Zeigarnik of the stone on display in Jerusalem. Licensed CC BY-SA 2.0. Cropped for this page.",
+        href: "https://commons.wikimedia.org/wiki/File:8V2A3067_(47715698331).jpg",
+        license: "CC BY-SA 2.0",
+        licenseHref: "https://creativecommons.org/licenses/by-sa/2.0/deed.en"
+      },
+      summary: "In December 1913 Raymond Weill found a limestone block in a cistern on the Ophel, south of the Temple Mount. The Greek says that Theodotus, son of Vettenos, a priest and ruler of the synagogue, built the synagogue for reading the Law and teaching the commandments, with rooms and water for visitors from abroad.",
+      note: "The stone is held in Jerusalem. Most scholars date it before the temple fell in AD 70. A minority has argued for the second or third century. It is a synagogue in Jerusalem, not the building at Nazareth. It shows the synagogue as a place where the Law was read and taught, which is the setting of Luke 4. Acts 6:9 and Acts 15:21 speak of synagogues in the same way. The stone does not name either of those. This card stands beside the reading at Nazareth. The year on the path is that scene.",
+      passages: [p("luke", "Luke 4:16")]
+    },
+    {
       id: "nazareth",
       title: "Rejected in the Nazareth synagogue",
       tier: 1,
@@ -575,6 +630,29 @@ var GOSPEL_TIMELINE = (function () {
       when: "c. AD 27",
       summary: "Jesus leaves Nazareth and lives in Capernaum by the sea, and he begins to announce that the kingdom of heaven is at hand.",
       passages: [p("matthew", "Matthew 4:13–17", ["Isaiah 9:1–2"])]
+    },
+    {
+      id: "galilee-boat",
+      title: "A boat from the Sea of Galilee",
+      tier: 2,
+      era: "galilee",
+      year: 28.04,
+      when: "The lake, about 50 BC–AD 50",
+      figure: {
+        src: "img/finds/galilee-boat.jpg",
+        alt: "The preserved wooden hull of a Galilean fishing boat, held in a metal frame",
+        credit: "Photograph by Travellers & Tinkers of the hull at the Yigal Allon Museum, Ginosar. Licensed CC BY-SA 4.0. Cropped for this page.",
+        href: "https://commons.wikimedia.org/wiki/File:JesusBoat.jpg",
+        license: "CC BY-SA 4.0",
+        licenseHref: "https://creativecommons.org/licenses/by-sa/4.0/deed.en"
+      },
+      summary: "In 1986, when the lake was low, Moshe and Yuval Lufan found the timbers of a fishing boat on the northwest shore near Ginosar. It is about eight meters long, built mostly of cedar, with a place for a mast and for oars.",
+      note: "Radiocarbon dating gives a range centered near 40 BC, and the pottery and the way it was built point to about 50 BC–AD 50. It is the kind of boat Galilean fishermen used in the gospel period. Nothing ties this hull to Jesus or to the Twelve. Jesus Boat is a nickname. The metal cradle in the photograph is the museum's support, not part of the boat. This card stands beside the call of the fishermen. The year on the path is that call.",
+      passages: [
+        p("matthew", "Matthew 4:21"),
+        p("mark", "Mark 1:19"),
+        p("luke", "Luke 5:2")
+      ]
     },
     {
       id: "fishermen",
@@ -1100,6 +1178,28 @@ var GOSPEL_TIMELINE = (function () {
       passages: [p("matthew", "Matthew 15:32–39"), p("mark", "Mark 8:1–10")]
     },
     {
+      id: "magdala",
+      title: "The synagogue at Magdala",
+      tier: 2,
+      era: "galilee",
+      year: 29.384,
+      when: "Magdala, about 50 BC–AD 100",
+      figure: {
+        src: "img/finds/magdala-stone.jpg",
+        alt: "Carved limestone block with a seven-branched menorah between columns",
+        credit: "Photograph by Hanay of the Magdala stone. Licensed CC BY-SA 3.0. Cropped for this page.",
+        href: "https://commons.wikimedia.org/wiki/File:Magdala_Stone_(4).jpg",
+        license: "CC BY-SA 3.0",
+        licenseHref: "https://creativecommons.org/licenses/by-sa/3.0/deed.en"
+      },
+      summary: "In 2009, work at Magdala on the western shore of the Sea of Galilee uncovered a synagogue of about 50 BC to AD 100, with painted walls. At its center was a carved limestone block with a seven-branched menorah, columns, and rosettes.",
+      note: "The building and its date are secure. Readers differ on what the carvings mean, and on whether a synagogue was treated as sacred space while the temple still stood. The original stone was later removed for safekeeping, and a replica stands in the synagogue. This photograph shows the carved stone at Magdala in 2012. Matthew 15:39 sends the crowd away to the region of Magadan, often identified with Magdala. Mark 8:10 names Dalmanutha for that departure. Luke 8:2 names Mary Magdalene among the women who traveled with Jesus. A second first-century synagogue was found at the site in 2021. This card stands beside the departure to Magadan.",
+      passages: [
+        p("matthew", "Matthew 15:39"),
+        p("luke", "Luke 8:2")
+      ]
+    },
+    {
       id: "sign-demanded",
       title: "A sign is demanded",
       tier: 2,
@@ -1304,6 +1404,25 @@ var GOSPEL_TIMELINE = (function () {
       when: "The temple",
       summary: "Jesus says he is the light of the world. The argument with the Pharisees ends with him taking the divine name to himself. They pick up stones.",
       passages: [p("john", "John 8:12–59")]
+    },
+    {
+      id: "siloam",
+      title: "The pool of Siloam",
+      tier: 2,
+      era: "road",
+      year: 29.928,
+      when: "Jerusalem, before AD 70",
+      figure: {
+        src: "img/finds/siloam-pool.jpg",
+        alt: "Broad stone steps of the Second Temple pool of Siloam in the City of David",
+        credit: "Photograph by Mark Barnes of the pool in the City of David. Licensed CC BY-SA 4.0. Cropped for this page.",
+        href: "https://commons.wikimedia.org/wiki/File:The_Second_Temple_Pool_of_Siloam.jpg",
+        license: "CC BY-SA 4.0",
+        licenseHref: "https://creativecommons.org/licenses/by-sa/4.0/deed.en"
+      },
+      summary: "In the autumn of 2004, sewer work in the City of David opened a large stone pool with steps on at least three sides. Ronny Reich and Eli Shukron excavated it. Coins of Alexander Jannaeus in the plaster date the pool no earlier than his reign, and coins of AD 69 mark when it went out of use.",
+      note: "This is the pool of the late Second Temple period, southeast of the Old City. A smaller Byzantine pool nearby had been taken for the pool of John 9. The walk and the signs in the photograph are modern. The steps are the ancient pool. This card stands beside the man born blind, whom Jesus sent to wash there. The year on the path is that scene.",
+      passages: [p("john", "John 9:7")]
     },
     {
       id: "born-blind",
@@ -1780,6 +1899,29 @@ var GOSPEL_TIMELINE = (function () {
         p("matthew", "Matthew 24:1–25:46", ["Daniel 11:31","Daniel 12:11"]),
         p("mark", "Mark 13:1–37", ["Daniel 11:31","Daniel 12:11"]),
         p("luke", "Luke 21:5–36")
+      ]
+    },
+    {
+      id: "trumpeting-place",
+      title: "A stone from the temple",
+      tier: 2,
+      era: "passion",
+      year: 30.273,
+      when: "Jerusalem, before AD 70",
+      figure: {
+        src: "img/finds/trumpeting-place.jpg",
+        alt: "Fallen parapet stone inscribed in Hebrew, to the place of trumpeting",
+        credit: "Photograph by Andrey Zeigarnik of the Israel Museum display. Licensed CC BY-SA 2.0. Cropped for this page.",
+        href: "https://commons.wikimedia.org/wiki/File:Trumpeting_place_Zeigarnik.jpg",
+        license: "CC BY-SA 2.0",
+        licenseHref: "https://creativecommons.org/licenses/by-sa/2.0/deed.en"
+      },
+      summary: "In 1968 Benjamin Mazar found a stone that had fallen onto the street below the southwest corner of the Temple Mount. The Hebrew that survives reads, to the place of trumpeting. The rest of the line is broken off.",
+      note: "The stone is in the Israel Museum. The missing words are restored either as a call to declare the Sabbath, or as a call to distinguish the sacred from the ordinary. Josephus says a priest sounded a trumpet from the temple to mark the Sabbath. The disciples, leaving the temple, speak of its stones. This is one of those stones. It does not date the fall of the temple. This card stands beside that remark. The year on the path is that day.",
+      passages: [
+        p("matthew", "Matthew 24:1"),
+        p("mark", "Mark 13:1"),
+        p("luke", "Luke 21:5")
       ]
     },
     {
@@ -2854,6 +2996,23 @@ var GOSPEL_TIMELINE = (function () {
       passages: [p("acts", "Acts 16:13–40")]
     },
     {
+      id: "politarchs",
+      title: "The politarchs of Thessalonica",
+      tier: 2,
+      era: "nations",
+      year: 50.55,
+      when: "Thessalonica, Roman period",
+      figure: {
+        src: "img/finds/politarchs.jpg",
+        alt: "Greek inscription from the Vardar Gate naming the politarchs",
+        credit: "Photograph by Richard Wilkison, published by Ernest DeWitt Burton, The American Journal of Theology 2 (1898). Public domain. Cropped for this page.",
+        href: "https://commons.wikimedia.org/wiki/File:Politarch_inscription,_Golden_Gate_Thessaloniki,_before_1874.png"
+      },
+      summary: "A marble block from the Vardar Gate at Thessalonica is inscribed in Greek, in the time of the politarchs, and lists the city's politarchs with its treasurer and gymnasiarch. The gate was taken down in the 1870s, and the block was saved. It is now in the British Museum.",
+      note: "The photograph was published in 1898. It is a record of the stone, not a picture of the museum gallery. The British Museum dates this block to the second century, later than Paul's visit. Other politarch inscriptions go back to the Hellenistic period, and some from Thessalonica belong to the reign of Augustus. Acts uses the title politarchs, in the plural, for the city officials who received the charge against Paul. That was the ordinary title for magistrates in Macedonian cities. This card stands beside that scene. The year on the path is Paul's visit, not the date of this block.",
+      passages: [p("acts", "Acts 17:6")]
+    },
+    {
       id: "thessalonica",
       title: "Thessalonica and Berea",
       tier: 1,
@@ -2874,6 +3033,25 @@ var GOSPEL_TIMELINE = (function () {
       passages: [p("acts", "Acts 17:16–34")]
     },
     {
+      id: "gallio",
+      title: "Gallio, proconsul of Achaia",
+      tier: 2,
+      era: "nations",
+      year: 51.2,
+      when: "Delphi, about AD 52",
+      figure: {
+        src: "img/finds/gallio.jpg",
+        alt: "Stone fragment from Delphi with the Greek name Gallio",
+        credit: "Photograph by Gérard of a fragment in the Delphi Archaeological Museum. Licensed CC BY-SA 4.0. Cropped for this page. A blue line around the name was drawn on this photograph. It is not cut in the stone.",
+        href: "https://commons.wikimedia.org/wiki/File:Delphes_Gallion.jpg",
+        license: "CC BY-SA 4.0",
+        licenseHref: "https://creativecommons.org/licenses/by-sa/4.0/deed.en"
+      },
+      summary: "Nine fragments of a Greek copy of a letter from the emperor Claudius were found at Delphi and joined between 1905 and 1910. The letter names Gallio, the emperor's friend and proconsul. Claudius's twenty-sixth acclamation as imperator dates the letter to about AD 52.",
+      note: "This photograph is one fragment. The name Gallio can be read on it. Junius, friend, and proconsul are restored from the letters that remain on the set, and those restorations are generally accepted. The letter does not mention Paul, and it does not fix the first or last day of Gallio's year in office. His term is placed about AD 51/52, or possibly 52/53. That is the firmest date in the chronology of Acts. This card stands beside the hearing at Corinth. The year on the path is that stay.",
+      passages: [p("acts", "Acts 18:12")]
+    },
+    {
       id: "corinth",
       title: "A year and a half in Corinth",
       tier: 0,
@@ -2881,7 +3059,7 @@ var GOSPEL_TIMELINE = (function () {
       year: 51.4,
       when: "Corinth, c. AD 51",
       summary: "Paul stays with Aquila and Priscilla, tentmakers who have lately come from Italy because Claudius had ordered the Jews to leave Rome. He works at the trade with them. Silas and Timothy arrive from Macedonia. Crispus, the ruler of the synagogue, believes. In a vision the Lord tells Paul to keep speaking, because he has many people in the city. The Jews bring Paul before Gallio, the proconsul, who refuses to judge a question about words and names.",
-      note: "An inscription places Gallio in Achaia around AD 51. That is one of the firmer dates in Acts.",
+      note: "The Gallio inscription, on the card beside this scene, places his term in Achaia around AD 51. That is one of the firmer dates in Acts.",
       passages: [p("acts", "Acts 18:1–17")]
     },
     {
@@ -2944,6 +3122,25 @@ var GOSPEL_TIMELINE = (function () {
       summary: "Disciples at Tyre tell Paul, through the Spirit, not to go up to Jerusalem. He goes on. At Caesarea the prophet Agabus takes Paul's belt, binds his own hands and feet, and says the Jews in Jerusalem will bind the man who owns it. Paul answers that he is willing to be arrested, and even to die, for the sake of the Lord Jesus.",
       note: "Earlier the Spirit told Paul that chains were waiting. Here friends urge him not to go. He goes on.",
       passages: [p("acts", "Acts 21:1–14")]
+    },
+    {
+      id: "temple-warning",
+      title: "The temple warning",
+      tier: 2,
+      era: "rome",
+      year: 57.42,
+      when: "Jerusalem, before AD 70",
+      figure: {
+        src: "img/finds/temple-warning.jpg",
+        alt: "Greek limestone tablet forbidding foreigners to enter the inner temple courts",
+        credit: "Photograph by Onceinawhile of the stone in the Istanbul Archaeology Museums. Licensed CC BY-SA 3.0. Cropped for this page.",
+        href: "https://commons.wikimedia.org/wiki/File:Jerusalem_Temple_Warning_Inscription.jpg",
+        license: "CC BY-SA 3.0",
+        licenseHref: "https://creativecommons.org/licenses/by-sa/3.0/deed.en"
+      },
+      summary: "In 1871 Charles Clermont-Ganneau found a Greek limestone tablet reused in a building near the Temple Mount. It warns that no foreigner may pass the barrier around the temple, and that anyone caught is answerable for his own death. A second, broken copy was found in 1936 near the Lion Gate.",
+      note: "The complete tablet is in Istanbul. The 1936 fragment is in the Israel Museum. The two excavated copies are accepted as genuine. Copies made for sale appeared soon after the 1871 find and are not. Scholars differ on whether foreigner meant every Gentile or only those who had not converted. The barrier is the setting of the charge in Acts 21 that Paul had brought Greeks into the temple. The stone does not name Paul. This card stands beside that arrest. The year on the path is that day.",
+      passages: [p("acts", "Acts 21:28")]
     },
     {
       id: "temple-seized",
