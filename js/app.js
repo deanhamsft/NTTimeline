@@ -80,6 +80,8 @@
   var statusEl = document.getElementById("status");
   var about = document.getElementById("about");
   var app = document.getElementById("app");
+  var mast = document.querySelector(".mast");
+  var menuToggle = document.getElementById("menu-toggle");
 
   var scale = buildScale(events);
   var heights = new Map();
@@ -1280,11 +1282,25 @@
     updateHud();
   }
 
+  function setMenu(open) {
+    if (!mast || !menuToggle) return;
+    mast.classList.toggle("is-open", open);
+    menuToggle.setAttribute("aria-expanded", open ? "true" : "false");
+    menuToggle.setAttribute("aria-label", open ? "Close menu" : "Menu");
+  }
+
   function bind() {
+    if (menuToggle) {
+      menuToggle.addEventListener("click", function () {
+        setMenu(!mast.classList.contains("is-open"));
+      });
+    }
+
     filtersEl.addEventListener("click", function (e) {
       var btn = e.target.closest("[data-gospel]");
       if (!btn) return;
       setGospel(btn.dataset.gospel);
+      setMenu(false);
     });
 
     document.getElementById("zoom-in").addEventListener("click", function () {
@@ -1341,7 +1357,10 @@
       onPick(state.selected, true);
     });
 
-    document.getElementById("about-open").addEventListener("click", function () { about.showModal(); });
+    document.getElementById("about-open").addEventListener("click", function () {
+      setMenu(false);
+      about.showModal();
+    });
     document.getElementById("about-close").addEventListener("click", function () { about.close(); });
     about.addEventListener("click", function (e) { if (e.target === about) about.close(); });
 
@@ -1381,6 +1400,7 @@
 
   function onPointerDown(e) {
     if (e.button !== 0) return;
+    if (mast.classList.contains("is-open")) setMenu(false);
     if (e.target.closest(".era-btn, .coach, .bg-credit")) return;
     pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
     cancelAnim();
@@ -1481,6 +1501,7 @@
     var typing = tag === "INPUT" || tag === "TEXTAREA";
     if (e.key === "/" && !typing) {
       e.preventDefault();
+      if (menuToggle && getComputedStyle(menuToggle).display !== "none") setMenu(true);
       searchInput.focus();
       searchInput.select();
       return;
@@ -1489,6 +1510,11 @@
     var rect = stage.getBoundingClientRect();
     var mid = rect.left + rect.width / 2;
     if (e.key === "Escape") {
+      if (mast.classList.contains("is-open") && drawer.hidden) {
+        setMenu(false);
+        e.preventDefault();
+        return;
+      }
       if (!drawer.hidden) { closeDrawer(); e.preventDefault(); }
       return;
     }

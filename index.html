@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=5">
+  <link rel="stylesheet" href="css/styles.css?v=6">
 </head>
 <body>
   <a class="skip" href="#stage">Skip to the timeline</a>
@@ -24,6 +24,10 @@
         <h1>The Gospel Timeline</h1>
         <p class="deck">A landscape path through Matthew, Mark, Luke, John, and the book of Acts. The page opens with every scene on the path. Zoom out to pull back to the landmarks, or to the whole story.</p>
       </div>
+      <button type="button" id="menu-toggle" class="menu-toggle" aria-expanded="false" aria-controls="mast-menu" aria-label="Menu">
+        <span class="menu-bars" aria-hidden="true"></span>
+      </button>
+      <div id="mast-menu" class="mast-menu">
       <div class="tools">
         <div class="search">
           <label class="vh" for="search">Search scenes</label>
@@ -43,6 +47,7 @@
         <div id="filters" class="filters" role="group" aria-label="Filter the path"></div>
         <p id="more" class="more"></p>
         <p id="here" class="here"></p>
+      </div>
       </div>
     </header>
 
@@ -123,6 +128,6 @@
   <script src="js/data.js?v=7"></script>
   <script src="js/backgrounds.js?v=2"></script>
   <script src="js/manuscripts.js?v=2"></script>
-  <script src="js/app.js?v=9"></script>
+  <script src="js/app.js?v=10"></script>
 </body>
 </html>
