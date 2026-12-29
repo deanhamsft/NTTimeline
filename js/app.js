@@ -63,6 +63,7 @@
   var minimapView = document.getElementById("minimap-view");
   var drawer = document.getElementById("drawer");
   var drawerBody = document.getElementById("drawer-body");
+  var drawerExpand = document.getElementById("drawer-expand");
   var drawerClose = document.getElementById("drawer-close");
   var earlierBtn = document.getElementById("earlier");
   var laterBtn = document.getElementById("later");
@@ -209,11 +210,30 @@
 
   function drawerWidth() {
     if (drawer.hidden) return 0;
+    // Full screen covers the stage. Keep the side-panel width so the path does not jump.
+    if (drawer.classList.contains("is-full")) return restingDrawerWidth();
     var r = drawer.getBoundingClientRect();
     var s = stage.getBoundingClientRect();
     if (r.width > s.width * 0.85 && r.left <= s.left + 8) return 0;
     var overlap = Math.min(r.right, s.right) - Math.max(r.left, s.left);
     return Math.max(0, overlap);
+  }
+
+  function restingDrawerWidth() {
+    if (narrowQuery.matches) return 0;
+    var panel = Math.min(420, window.innerWidth);
+    var s = stage.getBoundingClientRect();
+    var left = window.innerWidth - panel;
+    var overlap = Math.min(window.innerWidth, s.right) - Math.max(left, s.left);
+    return Math.max(0, overlap);
+  }
+
+  function setDrawerFull(on) {
+    drawer.classList.toggle("is-full", on);
+    if (!drawerExpand) return;
+    drawerExpand.setAttribute("aria-pressed", on ? "true" : "false");
+    drawerExpand.textContent = on ? "Exit full screen" : "Full screen";
+    drawerExpand.setAttribute("aria-label", on ? "Exit full screen" : "Expand the summary to full screen");
   }
 
   function usableWidth() {
@@ -1143,6 +1163,7 @@
   }
 
   function closeDrawer() {
+    setDrawerFull(false);
     drawer.hidden = true;
     var back = cards.get(state.selected);
     if (back && back.tabIndex === 0) back.focus();
@@ -1343,6 +1364,11 @@
     });
 
     drawerClose.addEventListener("click", closeDrawer);
+    if (drawerExpand) {
+      drawerExpand.addEventListener("click", function () {
+        setDrawerFull(!drawer.classList.contains("is-full"));
+      });
+    }
     earlierBtn.addEventListener("click", function () {
       var n = neighbor(state.selected, -1);
       if (n) onPick(n.id, true);
@@ -1512,6 +1538,11 @@
     if (e.key === "Escape") {
       if (mast.classList.contains("is-open") && drawer.hidden) {
         setMenu(false);
+        e.preventDefault();
+        return;
+      }
+      if (!drawer.hidden && drawer.classList.contains("is-full")) {
+        setDrawerFull(false);
         e.preventDefault();
         return;
       }

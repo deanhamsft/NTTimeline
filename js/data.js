@@ -229,7 +229,7 @@ var GOSPEL_TIMELINE = (function () {
       figure: {
         src: "img/finds/quirinius-stone.jpg",
         alt: "Lower part of a Latin tombstone from Beirut, on display in Venice",
-        credit: "Photograph by Jona Lendering of the lower part of the stone, in the Venice National Archaeological Museum. Dedicated to the public domain. Cropped for this page.",
+        credit: "Photograph by Jona Lendering of the lower part of the stone, in the Venice National Archaeological Museum. Dedicated to the public domain.",
         href: "https://web.archive.org/web/20190827114052/https://www.livius.org/pictures/lebanon/beirut-berytus/beirut-tombstone-of-q-aemilius-secundus/"
       },
       summary: "The tombstone of Quintus Aemilius Secundus, a Roman officer, says that he served the deified Augustus under Publius Sulpicius Quirinius, legate of Caesar in Syria. By Quirinius's order he took a census of the city of Apamea: 117,000 citizens. Sent by Quirinius, he also took an Ituraean fort on Mount Lebanon. The stone is associated with Beirut and is kept in Venice.",
@@ -286,7 +286,7 @@ var GOSPEL_TIMELINE = (function () {
       figure: {
         src: "img/finds/herod-coin.jpg",
         alt: "Bronze coin with a helmet between palm branches, and a tripod with a Greek legend",
-        credit: "Photograph by Reinhard Saczewski for the Münzkabinett, Staatliche Museen zu Berlin. Marked public domain by the museum. Cropped for this page.",
+        credit: "Photograph by Reinhard Saczewski for the Münzkabinett, Staatliche Museen zu Berlin. Marked public domain by the museum.",
         href: "https://commons.wikimedia.org/wiki/File:Iudaea-_Herodes_-_M%C3%BCnzkabinett,_Berlin_-_5514268.jpg"
       },
       summary: "Bronze coins from the start of Herod's reign are inscribed in Greek, \"of King Herod.\" This one has a helmet between two palm branches, and a tripod on the other side. It is marked year 3. There is no portrait.",
@@ -304,7 +304,7 @@ var GOSPEL_TIMELINE = (function () {
       year: -0.5479,
       when: "2 BC",
       summary: "Magi from the east follow a star to Jerusalem and question Herod about the newborn king, they then travel to Bethlehem, and offer gold, frankincense, and myrrh. Warned in a dream, they leave without returning to Herod.",
-      note: "Matthew does not date the visit. Herod's later order against boys two years old and under follows what he learned from the magi, so some time may have passed since the birth. A birth in 2 BC is after the usual date for Herod's death. This page follows the view that he died in 1 BC.",
+      note: "Matthew does not date the visit. Herod's later order against boys two years old and under follows what he learned from the magi, so some time may have passed since the birth. A birth in 2 BC is after the usual date for Herod's death. This page follows the view that he died in 1 BC acording to the researhc of Andrew Steinmann.",
       passages: [p("matthew", "Matthew 2:1–12", ["Micah 5:2"])]
     },
     {
@@ -314,7 +314,7 @@ var GOSPEL_TIMELINE = (function () {
       era: "infancy",
       year: -0.5342,
       when: "2 BC",
-      summary: "An angel warns Joseph to take the child and his mother to Egypt. They stay until Herod dies.",
+      summary: "An angel warns of Herods anger and instructs Joseph to take the child and his mother to Egypt. They stay until Herod dies.",
       passages: [p("matthew", "Matthew 2:13–15", ["Hosea 11:1"])]
     },
     {
@@ -337,7 +337,7 @@ var GOSPEL_TIMELINE = (function () {
       figure: {
         src: "img/finds/archelaus-coin.jpg",
         alt: "Bronze coin with a double cornucopia and a galley",
-        credit: "Photograph by Classical Numismatic Group. Licensed CC BY-SA 2.5. Cropped for this page.",
+        credit: "Photograph by Classical Numismatic Group. Licensed CC BY-SA 2.5.",
         href: "https://commons.wikimedia.org/wiki/File:Herod_Archelaus.jpg",
         license: "CC BY-SA 2.5",
         licenseHref: "https://creativecommons.org/licenses/by-sa/2.5/deed.en"
@@ -353,7 +353,7 @@ var GOSPEL_TIMELINE = (function () {
       era: "infancy",
       year: 0.2732,
       when: "1 BC, after Herod's death",
-      summary: "After Herod's death an angel sends Joseph back. Warned about Archelaus, he settles in Nazareth of Galilee, and the child grows.",
+      summary: "After Herod's death an angel instructs Joseph to return back. Warned about Archelaus, he settles in Nazareth of Galilee, and the child grows.",
       passages: [p("matthew", "Matthew 2:19–23"), p("luke", "Luke 2:39–40")]
     },
     {
@@ -363,7 +363,7 @@ var GOSPEL_TIMELINE = (function () {
       era: "nazareth",
       year: 11.2658,
       when: "Age twelve · Passover, AD 11",
-      summary: "At twelve, Jesus stays behind in Jerusalem after Passover. On the third day his parents find him among the teachers, listening and asking questions. He goes home with them to Nazareth.",
+      summary: "At twelve, Jesus stays behind in Jerusalem after Passover. On the third day his parents find him among the teachers, listening and asking questions. He obeys Mary and returns home with them to Nazareth.",
       passages: [p("luke", "Luke 2:41–52")]
     },
     {
@@ -376,13 +376,13 @@ var GOSPEL_TIMELINE = (function () {
       figure: {
         src: "img/finds/philip-coin.jpg",
         alt: "Bronze coin with the head of Tiberius and a temple dated year 34",
-        credit: "Photograph by Classical Numismatic Group. Licensed CC BY-SA 2.5. Cropped for this page.",
+        credit: "Photograph by Classical Numismatic Group. Licensed CC BY-SA 2.5.",
         href: "https://commons.wikimedia.org/wiki/File:Tiberius_of_a_coin_by_Herod_Philip.jpg",
         license: "CC BY-SA 2.5",
         licenseHref: "https://creativecommons.org/licenses/by-sa/2.5/deed.en"
       },
       summary: "Philip, tetrarch of Iturea and Trachonitis, minted at Caesarea Philippi, the city he founded. This coin shows the bare head of Tiberius and a temple of four columns. The date in the temple is year 34. The reverse legend is read as \"in the time of Philip, tetrarch and founder.\"",
-      note: "On this specimen the letters around the temple are worn. The reading is that of the type, Roman Provincial Coinage I 4948. Counted from the usual date of Herod's death, year 34 falls about AD 30. This page dates that death later, and the coin is not used here to settle the year. Luke names Philip when John begins to preach. Philip ruled until about AD 34. This card stands there.",
+      note: "On this specimen the letters around the temple are worn. Philip was one of the three surviving sons of Herod the Great, and was appointed tetrarch for the NE corner of his deceased father’s kingdom.",
       passages: [p("luke", "Luke 3:1")]
     },
     {
@@ -395,11 +395,11 @@ var GOSPEL_TIMELINE = (function () {
       figure: {
         src: "img/finds/lysanias-inscription.jpg",
         alt: "Published copy of a Greek inscription naming Lysanias the tetrarch",
-        credit: "Published copy of the inscription, from R. Savignac, Revue Biblique 9 (1912). Public domain. Cropped for this page.",
+        credit: "Published copy of the inscription, from R. Savignac, Revue Biblique 9 (1912). Public domain.",
         href: "https://commons.wikimedia.org/wiki/File:Lysanias_Inscripton.png"
       },
       summary: "A Greek dedication at Abila, in Abilene northwest of Damascus, names Lysanias the tetrarch. His freedman Nymphaeus records that he built a road and a temple and planted orchards, for the salvation of the lords Augusti.",
-      note: "The band is a copy published by R. Savignac in 1912, not a photograph of the rock. An earlier copy, made in the eighteenth century, preserves less of the text. The plural Augusti is usually read as Tiberius and Livia, which would place the inscription between AD 14 and Livia's death in AD 29. Other imperial pairs have been proposed, so the date is not certain. Either reading names a tetrarch Lysanias at Abila after the Lysanias killed in 36 BC. Luke names Lysanias tetrarch of Abilene when John begins to preach. This card stands there.",
+      note: "The plural Augusti is usually read as Tiberius and Livia, which would place the inscription between AD 14 and Livia's death in AD 29. Other imperial pairs have been proposed, so the date is not certain. Either reading names a tetrarch Lysanias at Abila after the Lysanias killed in 36 BC. Luke names Lysanias tetrarch of Abilene when John begins to preach.",
       passages: [p("luke", "Luke 3:1")]
     },
     {
@@ -409,7 +409,7 @@ var GOSPEL_TIMELINE = (function () {
       era: "jordan",
       year: 26.5,
       when: "c. AD 26",
-      summary: "John the Baptist calls people to repentance and baptizes in the Jordan. He tells the crowds that someone stronger than he is coming after him.",
+      summary: "John the Baptist calls people to repentance and baptizes in the Jordan. He tells the crowds that someone greater than he is coming after him.",
       passages: [
         p("matthew", "Matthew 3:1–12", ["Isaiah 40:3"]),
         p("mark", "Mark 1:1–8", ["Malachi 3:1","Isaiah 40:3"]),
@@ -462,7 +462,7 @@ var GOSPEL_TIMELINE = (function () {
       era: "early",
       year: 27.18,
       when: "c. AD 27",
-      summary: "Andrew, another disciple, Simon Peter, Philip, and Nathanael come to Jesus. Nathanael is told he will see greater things.",
+      summary: "Andrew, another disciple, Simon Peter, Philip, and Nathanael come and follow Jesus.",
       passages: [p("john", "John 1:35–51")]
     },
     {
@@ -470,18 +470,18 @@ var GOSPEL_TIMELINE = (function () {
       title: "Stone jars for washing",
       tier: 2,
       era: "early",
-      year: 27.24,
+      year: 27.27,
       when: "Judea, first century",
       figure: {
         src: "img/finds/stone-jars.jpg",
         alt: "Chalkstone cups and a divided stone basin in a museum case",
-        credit: "Photograph by Bukvoed of stone vessels in the Herodian Quarter Museum, Jerusalem. Licensed CC BY 4.0. Cropped for this page.",
+        credit: "Photograph by Bukvoed of stone vessels in the Herodian Quarter Museum, Jerusalem. Licensed CC BY 4.0.",
         href: "https://commons.wikimedia.org/wiki/File:Jerusalem-Herodian-Quarter-634.jpg",
         license: "CC BY 4.0",
         licenseHref: "https://creativecommons.org/licenses/by/4.0/deed.en"
       },
       summary: "Jewish houses of the early first century kept vessels cut from soft limestone, from small cups to large jars. Stone was used for washing because, unlike pottery, it was not treated as able to take on ritual impurity.",
-      note: "These pieces are on display in the Herodian Quarter, the Wohl museum, in Jerusalem's Jewish Quarter. They are the kind of vessel John describes at Cana, not the six jars from that wedding. Large jars of the same chalk are known from the same period. The vessels begin early in the first century BC. In Judea they continue until the Bar Kokhba revolt, and in Galilee later still. This card stands beside the wedding at Cana. The year on the path is that wedding.",
+      note: "These pieces are on display in the Herodian Quarter, the Wohl museum, in Jerusalem's Jewish Quarter. They are the same kind of vessel John describes at Cana, not the six jars from that wedding. Large jars of the same limestone are known from that period. The vessels begin early in the first century BC. In Judea they continue until the Bar Kokhba revolt, and in Galilee later still. This card stands beside the wedding at Cana.",
       passages: [p("john", "John 2:6")]
     },
     {
@@ -555,11 +555,11 @@ var GOSPEL_TIMELINE = (function () {
       figure: {
         src: "img/finds/bethesda-pools.jpg",
         alt: "Excavated stone pools and later arches beside St Anne's Church in Jerusalem",
-        credit: "Photograph by Berthold Werner of the pools beside St Anne's Church. Released to the public domain. Cropped for this page.",
+        credit: "Photograph by Berthold Werner of the pools beside St Anne's Church. Released to the public domain.",
         href: "https://commons.wikimedia.org/wiki/File:Jerusalem_Bethesda_BW_1.JPG"
       },
       summary: "Beside the Church of St Anne, near the Lion Gate, excavators found two large pools divided by a dam, with colonnades and smaller baths. A church was built over them in the Byzantine period.",
-      note: "John describes a pool near the Sheep Gate with five porticoes. The two basins, with walks around them and one across the dam, are the usual way of counting those five. No inscription on the site names it Bethesda. The arches in the photograph belong to the later church, not to the pools of John's day. Some scholars still ask whether the basins were ritual baths. This card stands beside the healing John tells there. The year on the path is that scene.",
+      note: "John describes a pool near the Sheep Gate with five porticoes. The two basins, with walks around them and one across the dam, are the usual way of counting those five. No inscription on the site names it Bethesda. The arches in the photograph belong to the later church, not to the pools of John's day. Some scholars still ask whether the basins were ritual baths. This card stands beside the healing John tells there.",
       passages: [p("john", "John 5:2")]
     },
     {
@@ -569,7 +569,7 @@ var GOSPEL_TIMELINE = (function () {
       era: "early",
       year: 27.84,
       when: "A feast in Jerusalem",
-      summary: "At a feast in Jerusalem, Jesus heals a man who has been ill for thirty-eight years and tells him to take up his mat. It is the Sabbath, and opposition begins. The chapter goes on with Jesus' testimony about the Father.",
+      summary: "At a feast in Jerusalem, on the Sabbath, Jesus heals a man who has been ill for thirty-eight years and tells him to take up his mat. This event begins controversies with the Jewish leaders.",
       note: "John calls it a feast and does not name it. The NKJV calls the pool Bethesda and includes the stirring of the water; footnotes record other manuscript readings.",
       passages: [p("john", "John 5:1–47")]
     },
@@ -580,7 +580,7 @@ var GOSPEL_TIMELINE = (function () {
       era: "galilee",
       year: 27.96,
       when: "c. AD 27",
-      summary: "Herod imprisons John after John rebukes him over Herodias. Hearing of it, Jesus withdraws into Galilee.",
+      summary: "Herod imprisons John after John rebukes him over Herodias his brother Philip’s wife. Hearing of it, Jesus withdraws into Galilee.",
       passages: [
         p("matthew", "Matthew 4:12"),
         p("mark", "Mark 1:14"),
@@ -597,13 +597,13 @@ var GOSPEL_TIMELINE = (function () {
       figure: {
         src: "img/finds/theodotus.jpg",
         alt: "Limestone block with a Greek inscription naming Theodotus, head of a synagogue",
-        credit: "Photograph by Andrey Zeigarnik of the stone on display in Jerusalem. Licensed CC BY-SA 2.0. Cropped for this page.",
+        credit: "Photograph by Andrey Zeigarnik of the stone on display in Jerusalem. Licensed CC BY-SA 2.0.",
         href: "https://commons.wikimedia.org/wiki/File:8V2A3067_(47715698331).jpg",
         license: "CC BY-SA 2.0",
         licenseHref: "https://creativecommons.org/licenses/by-sa/2.0/deed.en"
       },
       summary: "In December 1913 Raymond Weill found a limestone block in a cistern on the Ophel, south of the Temple Mount. The Greek says that Theodotus, son of Vettenos, a priest and ruler of the synagogue, built the synagogue for reading the Law and teaching the commandments, with rooms and water for visitors from abroad.",
-      note: "The stone is held in Jerusalem. Most scholars date it before the temple fell in AD 70. A minority has argued for the second or third century. It is a synagogue in Jerusalem, not the building at Nazareth. It shows the synagogue as a place where the Law was read and taught, which is the setting of Luke 4. Acts 6:9 and Acts 15:21 speak of synagogues in the same way. The stone does not name either of those. This card stands beside the reading at Nazareth. The year on the path is that scene.",
+      note: "The stone is held in Jerusalem. Most scholars date it before the temple fell in AD 70. A minority has argued for the second or third century. It is a synagogue in Jerusalem, not the building at Nazareth. It shows the synagogue as a place where the Law was read and taught, which is the setting of Luke 4. Acts 6:9 and Acts 15:21 speak of synagogues in the same way. The stone does not name either of those. This card stands beside the reading at Nazareth.",
       passages: [p("luke", "Luke 4:16")]
     },
     {
@@ -613,7 +613,7 @@ var GOSPEL_TIMELINE = (function () {
       era: "galilee",
       year: 27.992,
       when: "c. AD 27",
-      summary: "In Nazareth's synagogue Jesus reads from Isaiah and says the scripture is fulfilled in their hearing. The town turns against him. He passes through the crowd and goes on his way.",
+      summary: "In Nazareth's synagogue Jesus reads from Isaiah 61 and says the scripture is fulfilled in their hearing. The town turns against him. He passes through the crowd and goes on his way.",
       note: "Luke tells this rejection at the start of the Galilean ministry. Matthew and Mark tell of a rejection at Nazareth later. It is shown once, here.",
       passages: [
         p("luke", "Luke 4:14–30", ["Isaiah 61:1–2"]),
@@ -641,13 +641,13 @@ var GOSPEL_TIMELINE = (function () {
       figure: {
         src: "img/finds/galilee-boat.jpg",
         alt: "The preserved wooden hull of a Galilean fishing boat, held in a metal frame",
-        credit: "Photograph by Travellers & Tinkers of the hull at the Yigal Allon Museum, Ginosar. Licensed CC BY-SA 4.0. Cropped for this page.",
+        credit: "Photograph by Travellers & Tinkers of the hull at the Yigal Allon Museum, Ginosar. Licensed CC BY-SA 4.0.",
         href: "https://commons.wikimedia.org/wiki/File:JesusBoat.jpg",
         license: "CC BY-SA 4.0",
         licenseHref: "https://creativecommons.org/licenses/by-sa/4.0/deed.en"
       },
       summary: "In 1986, when the lake was low, Moshe and Yuval Lufan found the timbers of a fishing boat on the northwest shore near Ginosar. It is about eight meters long, built mostly of cedar, with a place for a mast and for oars.",
-      note: "Radiocarbon dating gives a range centered near 40 BC, and the pottery and the way it was built point to about 50 BC–AD 50. It is the kind of boat Galilean fishermen used in the gospel period. Nothing ties this hull to Jesus or to the Twelve. Jesus Boat is a nickname. The metal cradle in the photograph is the museum's support, not part of the boat. This card stands beside the call of the fishermen. The year on the path is that call.",
+      note: "Radiocarbon dating gives a range centered near 40 BC, and the pottery and the way it was built point to about 50 BC–AD 50. It is the kind of boat Galilean fishermen used in the gospel period. Nothing ties this hull to Jesus or to the Twelve. Jesus Boat is a nickname.",
       passages: [
         p("matthew", "Matthew 4:21"),
         p("mark", "Mark 1:19"),
@@ -1053,7 +1053,7 @@ var GOSPEL_TIMELINE = (function () {
       figure: {
         src: "img/finds/antipas-coin.jpg",
         alt: "Bronze coin of Herod Antipas with a palm branch and a worn Greek legend",
-        credit: "Photograph by the American Numismatic Society, accession 1944.100.62830. Marked public domain. Cropped for this page.",
+        credit: "Photograph by the American Numismatic Society, accession 1944.100.62830. Marked public domain.",
         href: "https://commons.wikimedia.org/wiki/File:Bronze_Coin_of_Herod_Antipas,_Tiberias,_4_BCE%E2%80%9339._1944.100.62830_(Obverse).jpg"
       },
       summary: "Herod Antipas, tetrarch of Galilee, minted bronze coins at Tiberias, the city he founded. This one has a palm branch. The society's record reads the legend as Herod the tetrarch, year 43. The other side names Gaius Caesar.",
@@ -1187,7 +1187,7 @@ var GOSPEL_TIMELINE = (function () {
       figure: {
         src: "img/finds/magdala-stone.jpg",
         alt: "Carved limestone block with a seven-branched menorah between columns",
-        credit: "Photograph by Hanay of the Magdala stone. Licensed CC BY-SA 3.0. Cropped for this page.",
+        credit: "Photograph by Hanay of the Magdala stone. Licensed CC BY-SA 3.0.",
         href: "https://commons.wikimedia.org/wiki/File:Magdala_Stone_(4).jpg",
         license: "CC BY-SA 3.0",
         licenseHref: "https://creativecommons.org/licenses/by-sa/3.0/deed.en"
@@ -1415,13 +1415,13 @@ var GOSPEL_TIMELINE = (function () {
       figure: {
         src: "img/finds/siloam-pool.jpg",
         alt: "Broad stone steps of the Second Temple pool of Siloam in the City of David",
-        credit: "Photograph by Mark Barnes of the pool in the City of David. Licensed CC BY-SA 4.0. Cropped for this page.",
+        credit: "Photograph by Mark Barnes of the pool in the City of David. Licensed CC BY-SA 4.0.",
         href: "https://commons.wikimedia.org/wiki/File:The_Second_Temple_Pool_of_Siloam.jpg",
         license: "CC BY-SA 4.0",
         licenseHref: "https://creativecommons.org/licenses/by-sa/4.0/deed.en"
       },
       summary: "In the autumn of 2004, sewer work in the City of David opened a large stone pool with steps on at least three sides. Ronny Reich and Eli Shukron excavated it. Coins of Alexander Jannaeus in the plaster date the pool no earlier than his reign, and coins of AD 69 mark when it went out of use.",
-      note: "This is the pool of the late Second Temple period, southeast of the Old City. A smaller Byzantine pool nearby had been taken for the pool of John 9. The walk and the signs in the photograph are modern. The steps are the ancient pool. This card stands beside the man born blind, whom Jesus sent to wash there. The year on the path is that scene.",
+      note: "This is the pool of the late Second Temple period, southeast of the Old City. A smaller Byzantine pool nearby had been taken for the pool of John 9. The walk and the signs in the photograph are modern. The steps are the ancient pool. This card stands beside the man born blind, whom Jesus sent to wash there.",
       passages: [p("john", "John 9:7")]
     },
     {
@@ -1798,7 +1798,7 @@ var GOSPEL_TIMELINE = (function () {
       figure: {
         src: "img/finds/tiberius-denarius.jpg",
         alt: "Silver denarius of Tiberius, with his laureate head and a seated figure",
-        credit: "Photograph by Classical Numismatic Group. Licensed CC BY-SA 2.5. Cropped for this page.",
+        credit: "Photograph by Classical Numismatic Group. Licensed CC BY-SA 2.5.",
         href: "https://commons.wikimedia.org/wiki/File:Tiberius,_Denar,_Lyon,_CNG.jpg",
         license: "CC BY-SA 2.5",
         licenseHref: "https://creativecommons.org/licenses/by-sa/2.5/deed.en"
@@ -1911,7 +1911,7 @@ var GOSPEL_TIMELINE = (function () {
       figure: {
         src: "img/finds/trumpeting-place.jpg",
         alt: "Fallen parapet stone inscribed in Hebrew, to the place of trumpeting",
-        credit: "Photograph by Andrey Zeigarnik of the Israel Museum display. Licensed CC BY-SA 2.0. Cropped for this page.",
+        credit: "Photograph by Andrey Zeigarnik of the Israel Museum display. Licensed CC BY-SA 2.0.",
         href: "https://commons.wikimedia.org/wiki/File:Trumpeting_place_Zeigarnik.jpg",
         license: "CC BY-SA 2.0",
         licenseHref: "https://creativecommons.org/licenses/by-sa/2.0/deed.en"
@@ -2225,7 +2225,7 @@ var GOSPEL_TIMELINE = (function () {
       figure: {
         src: "img/finds/caiaphas-ossuary.jpg",
         alt: "Ornate limestone ossuary with a Hebrew inscription on one end, on display at the Israel Museum",
-        credit: "Photograph by BRBurton of the Israel Museum display. Dedicated to the public domain. Cropped for this page.",
+        credit: "Photograph by BRBurton of the Israel Museum display. Dedicated to the public domain.",
         href: "https://commons.wikimedia.org/wiki/File:Kayafa%27s_Ossuary_2.JPG"
       },
       summary: "In November 1990, work on a park road in the Peace Forest at North Talpiot, Jerusalem, opened a burial cave. Zvi Greenhut of the Israel Antiquities Authority recorded twelve ossuaries. One ornate box is inscribed Joseph son of Caiaphas, in two spellings. It held the bones of several people, including a man of about sixty.",
@@ -2287,7 +2287,7 @@ var GOSPEL_TIMELINE = (function () {
       figure: {
         src: "img/finds/pilate-stone.jpg",
         alt: "Limestone block inscribed in Latin with the name Pontius Pilate, on display at the Israel Museum",
-        credit: "Photograph by BRBurton of the Israel Museum display. Dedicated to the public domain. Cropped for this page.",
+        credit: "Photograph by BRBurton of the Israel Museum display. Dedicated to the public domain.",
         href: "https://commons.wikimedia.org/wiki/File:Pontius_Pilate_Inscription.JPG"
       },
       summary: "In June 1961 an Italian expedition under Antonio Frova found a limestone block reused as a step in the theater at Caesarea. The Latin names Pontius Pilate. The word Tiberieum is on the stone. The usual restoration says that he, prefect of Judea, dedicated that building.",
@@ -2354,7 +2354,7 @@ var GOSPEL_TIMELINE = (function () {
       figure: {
         src: "img/finds/yehohanan-nail.jpg",
         alt: "Iron nail through a heel bone, on display at the Israel Museum",
-        credit: "Photograph by Gary Lee Todd of the Israel Museum display. Released to the public domain. Cropped for this page.",
+        credit: "Photograph by Gary Lee Todd of the Israel Museum display. Released to the public domain.",
         href: "https://commons.wikimedia.org/wiki/File:Nail_%26_Heel_Bone_Only_Known_Evidence_of_Crucifixion,_Jerusalem,_1st_C._AD_(29347803498).jpg"
       },
       summary: "In June 1968 Vassilios Tzaferis opened a Jewish tomb at Giv'at ha-Mivtar, northeast of the Old City of Jerusalem. One ossuary bears the name Yehohanan. The right heel bone is pierced by an iron nail about 11.5 cm long. The nail is bent, with traces of wood still on it, so it stayed in the bone when the body was taken down for burial.",
@@ -2392,7 +2392,7 @@ var GOSPEL_TIMELINE = (function () {
       figure: {
         src: "img/finds/alexamenos.jpg",
         alt: "Drawing of the Alexamenos graffito: a donkey-headed figure on a cross, and a smaller figure with a hand raised",
-        credit: "Drawing of the graffito published in 1904, now in the public domain. Cropped for this page.",
+        credit: "Drawing of the graffito published in 1904, now in the public domain.",
         href: "https://commons.wikimedia.org/wiki/File:Graffito_d%27Alexamenos.jpg"
       },
       summary: "Plaster from a room of the Paedagogium, a building on the Palatine Hill in Rome, shows a donkey-headed figure fixed to a cross, seen from behind, and a smaller figure with one hand raised. The Greek says that Alexamenos worships his god. The scratch was found in 1857 and is kept in the Palatine Museum. It is usually placed around AD 200.",
@@ -3005,7 +3005,7 @@ var GOSPEL_TIMELINE = (function () {
       figure: {
         src: "img/finds/politarchs.jpg",
         alt: "Greek inscription from the Vardar Gate naming the politarchs",
-        credit: "Photograph by Richard Wilkison, published by Ernest DeWitt Burton, The American Journal of Theology 2 (1898). Public domain. Cropped for this page.",
+        credit: "Photograph by Richard Wilkison, published by Ernest DeWitt Burton, The American Journal of Theology 2 (1898). Public domain.",
         href: "https://commons.wikimedia.org/wiki/File:Politarch_inscription,_Golden_Gate_Thessaloniki,_before_1874.png"
       },
       summary: "A marble block from the Vardar Gate at Thessalonica is inscribed in Greek, in the time of the politarchs, and lists the city's politarchs with its treasurer and gymnasiarch. The gate was taken down in the 1870s, and the block was saved. It is now in the British Museum.",
@@ -3042,7 +3042,7 @@ var GOSPEL_TIMELINE = (function () {
       figure: {
         src: "img/finds/gallio.jpg",
         alt: "Stone fragment from Delphi with the Greek name Gallio",
-        credit: "Photograph by Gérard of a fragment in the Delphi Archaeological Museum. Licensed CC BY-SA 4.0. Cropped for this page. A blue line around the name was drawn on this photograph. It is not cut in the stone.",
+        credit: "Photograph by Gérard of a fragment in the Delphi Archaeological Museum. Licensed CC BY-SA 4.0. A blue line around the name was drawn on this photograph. It is not cut in the stone.",
         href: "https://commons.wikimedia.org/wiki/File:Delphes_Gallion.jpg",
         license: "CC BY-SA 4.0",
         licenseHref: "https://creativecommons.org/licenses/by-sa/4.0/deed.en"
@@ -3133,7 +3133,7 @@ var GOSPEL_TIMELINE = (function () {
       figure: {
         src: "img/finds/temple-warning.jpg",
         alt: "Greek limestone tablet forbidding foreigners to enter the inner temple courts",
-        credit: "Photograph by Onceinawhile of the stone in the Istanbul Archaeology Museums. Licensed CC BY-SA 3.0. Cropped for this page.",
+        credit: "Photograph by Onceinawhile of the stone in the Istanbul Archaeology Museums. Licensed CC BY-SA 3.0.",
         href: "https://commons.wikimedia.org/wiki/File:Jerusalem_Temple_Warning_Inscription.jpg",
         license: "CC BY-SA 3.0",
         licenseHref: "https://creativecommons.org/licenses/by-sa/3.0/deed.en"
