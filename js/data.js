@@ -857,7 +857,7 @@ var GOSPEL_TIMELINE = (function () {
       era: "galilee",
       year: 28.536,
       when: "In the sermon",
-      summary: "Jesus teaches his disciples to pray to the Father, for the kingdom, for daily bread, for forgiveness, and for deliverance from evil.",
+      summary: "Jesus teaches his disciples the pattern of prayer to the Father, for the kingdom, for daily bread, for forgiveness, and for deliverance from evil.",
       note: "Matthew sets this prayer inside the Sermon on the Mount. Luke sets it later, when a disciple asks to be taught to pray. It is shown once, with the sermon.",
       passages: [p("matthew", "Matthew 6:5–15"), p("luke", "Luke 11:1–4")]
     },
@@ -878,7 +878,7 @@ var GOSPEL_TIMELINE = (function () {
       era: "galilee",
       year: 28.6,
       when: "In the sermon",
-      summary: "Whoever hears these words and does them is like a wise builder on rock. Whoever hears and does not do them is like a builder on sand. The rains come to both houses.",
+      summary: "Whoever hears these words and does them is like a wise builder on rock. Whoever hears and does not do them is like a builder on sand.",
       passages: [p("matthew", "Matthew 7:24–27"), p("luke", "Luke 6:46–49")]
     },
     {
@@ -898,7 +898,7 @@ var GOSPEL_TIMELINE = (function () {
       era: "galilee",
       year: 28.664,
       when: "c. AD 28",
-      summary: "At the gate of Nain, Jesus meets the funeral of a widow's only son. He tells the young man to rise, and gives him back to his mother.",
+      summary: "At the gate of the city of Nain, Jesus meets the funeral of a widow's only son. He tells the young man to rise, and gives him back to his mother.",
       passages: [p("luke", "Luke 7:11–17")]
     },
     {
@@ -908,7 +908,7 @@ var GOSPEL_TIMELINE = (function () {
       era: "galilee",
       year: 28.696,
       when: "c. AD 28",
-      summary: "John, in prison, sends disciples to ask whether Jesus is the one who is coming. Jesus points to what they see and hear, then speaks to the crowds about John.",
+      summary: "John, in prison, and in sore distress, sends disciples to ask whether Jesus is the one who is coming. Jesus points to what they see and hear, then speaks to the crowds about John.",
       passages: [p("matthew", "Matthew 11:2–19", ["Malachi 3:1"]), p("luke", "Luke 7:18–35", ["Malachi 3:1"])]
     },
     {
@@ -939,7 +939,7 @@ var GOSPEL_TIMELINE = (function () {
       era: "galilee",
       year: 28.792,
       when: "By the sea",
-      summary: "From a boat, Jesus tells of a sower whose seed falls on the path, the rock, the thorns, and good soil. He explains it to the disciples as a picture of hearing the word.",
+      summary: "From a boat, Jesus tells of a sower whose seed falls on the path, the rock, the thorns, and the good soil. He explains it to the disciples as a picture of hearing the word.",
       passages: [
         p("matthew", "Matthew 13:1–23", ["Isaiah 6:9–10"]),
         p("mark", "Mark 4:1–20", ["Isaiah 6:9–10"]),
@@ -983,7 +983,7 @@ var GOSPEL_TIMELINE = (function () {
       era: "galilee",
       year: 28.92,
       when: "On the sea",
-      summary: "A windstorm swamps the boat while Jesus sleeps. He rebukes the wind and the sea, and there is a calm. The disciples ask what sort of man this is.",
+      summary: "A windstorm swamps the boat while Jesus sleeps. He rebukes the wind and the sea, and there is a calm. The disciples, in amazement, ask what sort of man this is.",
       passages: [
         p("matthew", "Matthew 8:23–27"),
         p("mark", "Mark 4:35–41"),
@@ -997,7 +997,7 @@ var GOSPEL_TIMELINE = (function () {
       era: "galilee",
       year: 28.952,
       when: "The country of the Gerasenes",
-      summary: "Jesus frees a man tormented by a legion of demons among the tombs. The herd of pigs rushes into the sea. The man is sent home to tell what God has done for him.",
+      summary: "Jesus frees a man tormented by a legion of demons among the tombs. Jesus casts the demons out and into a herd of pigs. The herd of pigs rushes into the sea. The man is sent home to tell what God has done for him.",
       note: "Matthew speaks of two men. Mark and Luke tell of one, called Legion.",
       passages: [
         p("matthew", "Matthew 8:28–34"),
@@ -1012,7 +1012,7 @@ var GOSPEL_TIMELINE = (function () {
       era: "galilee",
       year: 28.984,
       when: "By the sea",
-      summary: "Jairus begs Jesus to come to his dying daughter. On the way, a woman who has bled for twelve years touches his garment and is healed. Jesus then raises the girl.",
+      summary: "Jairus begs Jesus to come to his dying daughter. On the way, a woman who has bled for twelve years touches his garment and is healed. Jesus then raises the girl back to life.",
       passages: [
         p("matthew", "Matthew 9:18–26"),
         p("mark", "Mark 5:21–43"),
@@ -1057,7 +1057,7 @@ var GOSPEL_TIMELINE = (function () {
         href: "https://commons.wikimedia.org/wiki/File:Bronze_Coin_of_Herod_Antipas,_Tiberias,_4_BCE%E2%80%9339._1944.100.62830_(Obverse).jpg"
       },
       summary: "Herod Antipas, tetrarch of Galilee, minted bronze coins at Tiberias, the city he founded. This one has a palm branch. The society's record reads the legend as Herod the tetrarch, year 43. The other side names Gaius Caesar.",
-      note: "The letters on this side are corroded. The reading is the museum record of this coin, not a guess from the photograph. Year 43 and the name of Gaius place the piece at the end of his reign, after John was killed. It still names the tetrarch who had John beheaded. It does not show that this coin was in his palace, and it does not fix the year Herod the Great died. This card stands beside John's death.",
+      note: "The letters on this side are corroded. The reading is the museum record of this coin, not a guess from the photograph. Year 43 and the name of Gaius place the piece at the end of his reign, after John was killed. It still names the tetrarch who had John beheaded. It does not show that this coin was in his palace, and it does not fix the year Herod the Great died.",
       passages: [
         p("matthew", "Matthew 14:1"),
         p("mark", "Mark 6:14"),
@@ -1085,7 +1085,7 @@ var GOSPEL_TIMELINE = (function () {
       era: "galilee",
       year: 29.112,
       when: "Spring, near Passover · c. AD 29",
-      summary: "A great crowd follows Jesus to a deserted place. He feeds them from five loaves and two fish, and twelve baskets are left. John says the Passover was near, and that the people try to make him king by force. It is the only sign told by all four evangelists.",
+      summary: "A great crowd follows Jesus to a deserted place. He feeds them from five loaves and two fish, and twelve baskets are left. John says the Passover was near, and that the people try to make him king by force. It is the only sign told by all four gospels.",
       passages: [
         p("matthew", "Matthew 14:13–21"),
         p("mark", "Mark 6:30–44"),
@@ -1154,7 +1154,7 @@ var GOSPEL_TIMELINE = (function () {
       era: "galilee",
       year: 29.304,
       when: "The region of Tyre",
-      summary: "A Gentile mother begs Jesus to free her daughter from a demon. After a sharp exchange she will not leave, and her daughter is healed.",
+      summary: "A Gentile mother begs Jesus to free her daughter from a demon. After a sharp exchange, the mother will not leave, Jesus relents and heals her daughter.",
       passages: [p("matthew", "Matthew 15:21–28"), p("mark", "Mark 7:24–30")]
     },
     {
@@ -1193,7 +1193,7 @@ var GOSPEL_TIMELINE = (function () {
         licenseHref: "https://creativecommons.org/licenses/by-sa/3.0/deed.en"
       },
       summary: "In 2009, work at Magdala on the western shore of the Sea of Galilee uncovered a synagogue of about 50 BC to AD 100, with painted walls. At its center was a carved limestone block with a seven-branched menorah, columns, and rosettes.",
-      note: "The building and its date are secure. Readers differ on what the carvings mean, and on whether a synagogue was treated as sacred space while the temple still stood. The original stone was later removed for safekeeping, and a replica stands in the synagogue. This photograph shows the carved stone at Magdala in 2012. Matthew 15:39 sends the crowd away to the region of Magadan, often identified with Magdala. Mark 8:10 names Dalmanutha for that departure. Luke 8:2 names Mary Magdalene among the women who traveled with Jesus. A second first-century synagogue was found at the site in 2021. This card stands beside the departure to Magadan.",
+      note: "The building and its date are secure. Readers differ on what the carvings mean, and on whether a synagogue was treated as sacred space while the temple still stood. The original stone was later removed for safekeeping, and a replica stands in the synagogue. This photograph shows the carved stone at Magdala in 2012. Matthew 15:39 sends the crowd away to the region of Magadan, often identified with Magdala. Mark 8:10 names Dalmanutha for that departure. A second first-century synagogue was found at the site in 2021.",
       passages: [
         p("matthew", "Matthew 15:39"),
         p("luke", "Luke 8:2")
@@ -1268,7 +1268,7 @@ var GOSPEL_TIMELINE = (function () {
       era: "galilee",
       year: 29.56,
       when: "The next day",
-      summary: "A father brings a boy the disciples could not free. Jesus rebukes the unclean spirit, and the boy is healed. He tells the disciples this kind comes out by prayer.",
+      summary: "A father brings a boy the disciples could not free. Jesus rebukes the unclean spirit, and the boy is healed. He tells the disciples this kind comes out by prayer and fasting.",
       passages: [
         p("matthew", "Matthew 17:14–21"),
         p("mark", "Mark 9:14–29"),
@@ -1340,7 +1340,7 @@ var GOSPEL_TIMELINE = (function () {
       era: "road",
       year: 29.83,
       when: "On the way",
-      summary: "One man offers to follow anywhere. Another asks to bury his father first, and another to say farewell at home. Jesus answers that the kingdom does not wait.",
+      summary: "One man offers to follow Jesus anywhere. Another asks to bury his father first, and another to say farewell at home. Jesus answers that the kingdom does not wait.",
       passages: [p("luke", "Luke 9:57–62"), p("matthew", "Matthew 8:19–22")]
     },
     {
@@ -1361,7 +1361,7 @@ var GOSPEL_TIMELINE = (function () {
       era: "road",
       year: 29.86,
       when: "On the way",
-      summary: "A lawyer asks who his neighbor is. Jesus tells of a man left half dead on the road to Jericho. A priest and a Levite pass by. A Samaritan binds his wounds and pays for his care.",
+      summary: "A lawyer asks who his neighbor is. Jesus instead tells a story depicting to him the way to be a good neighbor.",
       passages: [p("luke", "Luke 10:25–37", ["Deuteronomy 6:5","Leviticus 19:18"])]
     },
     {
@@ -1371,7 +1371,7 @@ var GOSPEL_TIMELINE = (function () {
       era: "road",
       year: 29.875,
       when: "A village on the way",
-      summary: "Martha welcomes Jesus and is pulled about by much serving. Mary sits at his feet and listens. Jesus says Mary has chosen the good portion.",
+      summary: "Martha welcomes Jesus and is harried by much serving. Mary sits at his feet and listens. Jesus says Mary has chosen the good portion.",
       passages: [p("luke", "Luke 10:38–42")]
     },
     {
@@ -1451,7 +1451,7 @@ var GOSPEL_TIMELINE = (function () {
       era: "road",
       year: 29.965,
       when: "The Feast of Dedication",
-      summary: "At the Feast of Dedication, in winter, Jesus walks in Solomon's porch. He says that he and the Father are one. They try to seize him, and he withdraws beyond the Jordan, where many believe.",
+      summary: "At the Feast of Dedication, in winter, Jesus walks in Solomon's porch. He says that he and the Father are one. They try to seize him, and he withdraws beyond the Jordan, where many began to believe in Him.",
       passages: [p("john", "John 10:22–42", ["Psalm 82:6"])]
     },
     {
@@ -1476,7 +1476,7 @@ var GOSPEL_TIMELINE = (function () {
     },
     {
       id: "lost-son",
-      title: "The lost son",
+      title: "The Parable of the lost son",
       tier: 0,
       era: "road",
       year: 30.01,
@@ -1522,7 +1522,7 @@ var GOSPEL_TIMELINE = (function () {
       era: "road",
       year: 30.07,
       when: "On the way",
-      summary: "Two men go up to the temple to pray. The Pharisee thanks God that he is not like other people. The tax collector asks God to be merciful to him. Jesus says that man goes home justified.",
+      summary: "Two men go up to the temple to pray. The Pharisee thanks God that he is not like other people. The tax collector asks God to be merciful to him. Jesus says that the humble man goes home justified.",
       passages: [p("luke", "Luke 18:9–14")]
     },
     {
@@ -1589,7 +1589,7 @@ var GOSPEL_TIMELINE = (function () {
       era: "road",
       year: 30.16,
       when: "On the way to Jerusalem",
-      summary: "A man asks what he must do to inherit eternal life. Jesus tells him to sell what he has, give to the poor, and follow. He goes away sad. Jesus speaks of a camel and the eye of a needle.",
+      summary: "A man asks what he must do to inherit eternal life. Jesus tells him to sell what he has, give to the poor, and follow. He goes away sad. Jesus speaks of the lure of earthly riches.",
       passages: [
         p("matthew", "Matthew 19:16–30", ["Exodus 20:12–16","Deuteronomy 5:16–20","Leviticus 19:18"]),
         p("mark", "Mark 10:17–31", ["Exodus 20:12–16","Deuteronomy 5:16–20"]),
