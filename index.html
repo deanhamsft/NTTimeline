@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=7">
+  <link rel="stylesheet" href="css/styles.css?v=8">
 </head>
 <body>
   <a class="skip" href="#stage">Skip to the timeline</a>
@@ -97,6 +97,18 @@
       </div>
     </aside>
 
+    <!-- First-visit splash. Edit the heading and paragraphs in this dialog. -->
+    <dialog id="splash" class="splash" aria-labelledby="splash-title">
+      <div class="splash-body">
+        <p class="eyebrow dark">The Gospel Timeline</p>
+        <h2 id="splash-title">A path through the Gospels and Acts</h2>
+        <p>Matthew, Mark, Luke, John, and the book of Acts are set here on one landscape path, alongside some key events are cards depicting relevant archaeological finds, declaring direct evidence of undeniable events. You can travel the story from the beginning John tells, through the life of Jesus, and on to Paul in Rome.</p>
+        <p>Zoom in and explore all events and evidences. Zoom out and the smaller moments step back, until the landmarks carry the story, or the whole path fits on the screen.</p>
+        <p>The titles and summaries are a guide written for this page. Scripture itself is not copied here. A reference opens that passage in the New King James Version.</p>
+        <button type="button" id="splash-enter" class="center-btn">Enter the timeline</button>
+      </div>
+    </dialog>
+
     <dialog id="about" aria-labelledby="about-title">
       <div class="about-body">
         <p class="eyebrow dark">How to read this</p>
@@ -129,6 +141,6 @@
   <script src="js/data.js?v=7"></script>
   <script src="js/backgrounds.js?v=2"></script>
   <script src="js/manuscripts.js?v=2"></script>
-  <script src="js/app.js?v=11"></script>
+  <script src="js/app.js?v=12"></script>
 </body>
 </html>

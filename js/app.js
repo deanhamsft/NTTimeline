@@ -80,6 +80,7 @@
   var filtersEl = document.getElementById("filters");
   var statusEl = document.getElementById("status");
   var about = document.getElementById("about");
+  var splash = document.getElementById("splash");
   var app = document.getElementById("app");
   var mast = document.querySelector(".mast");
   var menuToggle = document.getElementById("menu-toggle");
@@ -1159,7 +1160,7 @@
     drawer.hidden = false;
     earlierBtn.disabled = !neighbor(id, -1);
     laterBtn.disabled = !neighbor(id, 1);
-    if (!wasOpen && !(opts && opts.keepFocus)) drawerClose.focus();
+    if (!wasOpen && !(opts && opts.keepFocus) && !(splash && splash.open)) drawerClose.focus();
   }
 
   function closeDrawer() {
@@ -1387,6 +1388,15 @@
       setMenu(false);
       about.showModal();
     });
+    if (splash) {
+      var splashEnter = document.getElementById("splash-enter");
+      if (splashEnter) splashEnter.addEventListener("click", function () { splash.close(); });
+      splash.addEventListener("click", function (e) { if (e.target === splash) splash.close(); });
+      splash.addEventListener("close", function () {
+        try { localStorage.setItem("gospel-timeline-splash", "1"); } catch (err) { /* private mode */ }
+        showCoachIfNeeded();
+      });
+    }
     document.getElementById("about-close").addEventListener("click", function () { about.close(); });
     about.addEventListener("click", function (e) { if (e.target === about) about.close(); });
 
@@ -1522,7 +1532,7 @@
   }
 
   function onKey(e) {
-    if (about.open) return;
+    if (about.open || (splash && splash.open)) return;
     var tag = document.activeElement && document.activeElement.tagName;
     var typing = tag === "INPUT" || tag === "TEXTAREA";
     if (e.key === "/" && !typing) {
@@ -1577,17 +1587,28 @@
     try { localStorage.setItem("gospel-timeline-coach", "1"); } catch (err) { /* private mode */ }
   }
 
-  function init() {
-    assignSides();
-    renderChrome();
-    measure();
-    bind();
+  function showCoachIfNeeded() {
     var stored = false;
     try { stored = localStorage.getItem("gospel-timeline-coach") === "1"; } catch (err) { stored = false; }
     coach.hidden = stored;
     if (!stored && window.matchMedia("(pointer: coarse)").matches) {
       var coachP = coach.querySelector("p");
       if (coachP) coachP.textContent = "Drag to travel. Pinch to zoom. Every scene is on the path. Zoom out to see the landmarks, or the whole story.";
+    }
+  }
+
+  function init() {
+    assignSides();
+    renderChrome();
+    measure();
+    bind();
+    var seenSplash = false;
+    try { seenSplash = localStorage.getItem("gospel-timeline-splash") === "1"; } catch (err) { seenSplash = false; }
+    if (!seenSplash && splash) {
+      coach.hidden = true;
+      splash.showModal();
+    } else {
+      showCoachIfNeeded();
     }
     layout();
     if (document.fonts && document.fonts.ready) {
