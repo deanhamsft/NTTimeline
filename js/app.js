@@ -65,6 +65,9 @@
   var drawerBody = document.getElementById("drawer-body");
   var drawerExpand = document.getElementById("drawer-expand");
   var drawerClose = document.getElementById("drawer-close");
+  var photoFull = document.getElementById("photo-full");
+  var photoFullImg = document.getElementById("photo-full-img");
+  var photoFullClose = document.getElementById("photo-full-close");
   var earlierBtn = document.getElementById("earlier");
   var laterBtn = document.getElementById("later");
   var zoomSlider = document.getElementById("zoom");
@@ -1164,6 +1167,7 @@
   }
 
   function closeDrawer() {
+    closePhotoFull();
     setDrawerFull(false);
     drawer.hidden = true;
     var back = cards.get(state.selected);
@@ -1181,6 +1185,61 @@
     return '<p class="cross-kicker">Cross-reference</p><ul class="cross-refs">' + items + "</ul>";
   }
 
+  function drawerFigure(band) {
+    if (!band) return "";
+    var alt = band.alt || "";
+    var caption = "";
+    if (band.manuscript) {
+      var credit = window.MANUSCRIPT_CREDIT;
+      if (!credit) return "";
+      alt = band.leaf.label;
+      caption =
+        esc(credit.name) + ", " + esc(band.leaf.label) + ". " +
+        esc(credit.detail) + '. <a class="cite" href="' + esc(credit.href) +
+        '" target="_blank" rel="noopener noreferrer">Facsimile</a>';
+    } else {
+      var source = band.href
+        ? ' <a class="cite" href="' + esc(band.href) + '" target="_blank" rel="noopener noreferrer">Source</a>'
+        : "";
+      var license = band.licenseHref
+        ? ' <a class="cite" href="' + esc(band.licenseHref) + '" target="_blank" rel="noopener noreferrer">' + esc(band.license) + "</a>"
+        : "";
+      caption = esc(band.credit) + source + license;
+    }
+    var name = alt || "this image";
+    return '<figure class="drawer-figure">' +
+      '<button type="button" class="drawer-zoom" data-action="zoom-photo" data-alt="' + esc(alt) + '" aria-label="Enlarge ' + esc(name) + '">' +
+      '<img class="drawer-photo" src="' + esc(band.src) + '" alt="">' +
+      "</button>" +
+      '<figcaption class="ms-note">' + caption + "</figcaption></figure>";
+  }
+
+  function photoIsOpen() {
+    return !!(photoFull && !photoFull.hidden);
+  }
+
+  function openPhotoFull(btn) {
+    var img = btn && btn.querySelector("img");
+    if (!img || !photoFull || !photoFullImg) return;
+    photoFullImg.src = img.currentSrc || img.src;
+    photoFullImg.alt = btn.getAttribute("data-alt") || "";
+    photoFull.hidden = false;
+    if (photoFullClose) photoFullClose.focus();
+  }
+
+  function closePhotoFull() {
+    if (!photoIsOpen()) return;
+    photoFull.hidden = true;
+    photoFullImg.removeAttribute("src");
+    photoFullImg.alt = "";
+  }
+
+  function dismissPhotoFull() {
+    closePhotoFull();
+    var back = drawerBody.querySelector("[data-action='zoom-photo']");
+    if (back && !drawer.hidden) back.focus();
+  }
+
   function renderDrawer(ev) {
     var era = eraById[ev.era];
     var passages = ev.passages.slice().sort(function (a, b) {
@@ -1195,39 +1254,19 @@
         crossHtml(p.cross) +
         "</div>";
     }).join("");
-    var band = bandFor(ev);
-    var credit = window.MANUSCRIPT_CREDIT;
-    var msNote = "";
-    var findHtml = "";
-    if (band && band.manuscript && credit) {
-      msNote =
-        '<p class="ms-note">' + esc(credit.name) + ", " + esc(band.leaf.label) + ". " +
-        esc(credit.detail) + '. <a class="cite" href="' + esc(credit.href) +
-        '" target="_blank" rel="noopener noreferrer">Facsimile</a></p>';
-    } else if (band) {
-      var source = band.href
-        ? ' <a class="cite" href="' + esc(band.href) + '" target="_blank" rel="noopener noreferrer">Source</a>'
-        : "";
-      var license = band.licenseHref
-        ? ' <a class="cite" href="' + esc(band.licenseHref) + '" target="_blank" rel="noopener noreferrer">' + esc(band.license) + "</a>"
-        : "";
-      findHtml =
-        '<figure class="find-fig"><img class="find-photo" src="' + esc(band.src) + '" alt="' + esc(band.alt) + '">' +
-        '<figcaption class="ms-note">' + esc(band.credit) + source + license + "</figcaption></figure>";
-    }
+    closePhotoFull();
     drawerBody.style.setProperty("--era", era.color);
     drawerBody.innerHTML =
       '<p class="drawer-kicker">' + esc(era.title) + " · " + esc(ev.when) + "</p>" +
       '<h2 id="drawer-title">' + esc(ev.title) + "</h2>" +
       '<p class="kind">' + KIND[ev.tier] + "</p>" +
       '<div class="pips">' + pipsHtml(ev) + "</div>" +
-      findHtml +
       '<p class="drawer-summary">' + linkifyRefs(ev.summary) + "</p>" +
       (ev.note ? '<p class="note">' + linkifyRefs(ev.note) + "</p>" : "") +
       "<h3>Passages in the NKJV</h3>" +
       links +
-      msNote +
-      '<button type="button" class="center-btn" data-action="center">Center on the timeline</button>';
+      '<button type="button" class="center-btn" data-action="center">Center on the timeline</button>' +
+      drawerFigure(bandFor(ev));
   }
 
   function goToEra(id) {
@@ -1379,10 +1418,21 @@
       if (n) onPick(n.id, true);
     });
     drawerBody.addEventListener("click", function (e) {
+      var zoom = e.target.closest("[data-action='zoom-photo']");
+      if (zoom) {
+        openPhotoFull(zoom);
+        return;
+      }
       var btn = e.target.closest("[data-action='center']");
       if (!btn || !state.selected) return;
       onPick(state.selected, true);
     });
+    if (photoFull) {
+      photoFull.addEventListener("click", function (e) {
+        if (e.target === photoFull || e.target === photoFullImg) dismissPhotoFull();
+      });
+      if (photoFullClose) photoFullClose.addEventListener("click", dismissPhotoFull);
+    }
 
     document.getElementById("about-open").addEventListener("click", function () {
       setMenu(false);
@@ -1533,6 +1583,10 @@
 
   function onKey(e) {
     if (about.open || (splash && splash.open)) return;
+    if (photoIsOpen()) {
+      if (e.key === "Escape") { dismissPhotoFull(); e.preventDefault(); }
+      return;
+    }
     var tag = document.activeElement && document.activeElement.tagName;
     var typing = tag === "INPUT" || tag === "TEXTAREA";
     if (e.key === "/" && !typing) {

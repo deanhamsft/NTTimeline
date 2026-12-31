@@ -779,7 +779,8 @@ input[type="range"] {
 .drawer[hidden],
 .tooltip[hidden],
 .ms-pop[hidden],
-.coach[hidden] { display: none !important; }
+.coach[hidden],
+.photo-full[hidden] { display: none !important; }
 
 .drawer-bar {
   display: flex;
@@ -860,11 +861,22 @@ input[type="range"] {
   color: #6d6256;
 }
 
-.find-fig {
-  margin: 0 0 16px;
+.drawer-figure {
+  margin: 18px 0 0;
 }
 
-.find-photo {
+.drawer-zoom {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: inherit;
+}
+
+.drawer-photo {
   display: block;
   width: 100%;
   height: auto;
@@ -872,7 +884,40 @@ input[type="range"] {
   background: #2a241c;
 }
 
-.find-fig .ms-note { margin: 8px 0 0; }
+.photo-full {
+  position: fixed;
+  z-index: 40;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  background: #12100e;
+  padding:
+    max(8px, env(safe-area-inset-top))
+    max(12px, env(safe-area-inset-right))
+    max(12px, env(safe-area-inset-bottom))
+    max(12px, env(safe-area-inset-left));
+}
+
+.photo-full-bar {
+  display: flex;
+  justify-content: flex-end;
+  flex: none;
+}
+
+.photo-full .text-btn {
+  min-height: 40px;
+  color: var(--ink);
+}
+
+.photo-full-img {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+
+.drawer-figure .ms-note { margin: 8px 0 0; }
 
 .drawer-body h3 {
   margin: 18px 0 8px;
