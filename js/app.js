@@ -1190,13 +1190,19 @@
     var alt = band.alt || "";
     var caption = "";
     if (band.manuscript) {
-      var credit = window.MANUSCRIPT_CREDIT;
+      var credit = band.leaf.credit || window.MANUSCRIPT_CREDIT;
       if (!credit) return "";
       alt = band.leaf.label;
-      caption =
-        esc(credit.name) + ", " + esc(band.leaf.label) + ". " +
-        esc(credit.detail) + '. <a class="cite" href="' + esc(credit.href) +
-        '" target="_blank" rel="noopener noreferrer">Facsimile</a>';
+      caption = esc(credit.name) + ", " + esc(band.leaf.label) + ". " + esc(credit.detail);
+      if (credit.href) {
+        caption += '. <a class="cite" href="' + esc(credit.href) +
+          '" target="_blank" rel="noopener noreferrer">' +
+          (band.leaf.credit ? "Source" : "Facsimile") + "</a>";
+      }
+      if (credit.license && credit.licenseHref) {
+        caption += ' <a class="cite" href="' + esc(credit.licenseHref) +
+          '" target="_blank" rel="noopener noreferrer">' + esc(credit.license) + "</a>";
+      }
     } else {
       var source = band.href
         ? ' <a class="cite" href="' + esc(band.href) + '" target="_blank" rel="noopener noreferrer">Source</a>'

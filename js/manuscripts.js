@@ -1,9 +1,13 @@
 /* Manuscript bands on the cards.
-   Codex Vaticanus, a fourth-century Greek Bible.
-   The photographs are from the public-domain facsimile
+   Most photographs are Codex Vaticanus, a fourth-century Greek Bible,
+   from the public-domain facsimile
    Bibliorum Sacrorum Graecus Codex Vaticanus,
    printed in Rome in 1868.
    Each leaf is the page for that book and chapter.
+   A leaf that is not that facsimile sets `credit`, and the summary
+   uses it instead of MANUSCRIPT_CREDIT:
+     name, detail, href, and, for a Creative Commons photograph,
+     license and licenseHref.
    A few chapter breaks were read from the printed caption;
    the pages between those captions follow the order of the book. */
 var MANUSCRIPT_CREDIT = {
@@ -84,7 +88,17 @@ var MANUSCRIPT_LEAVES = [
   { book: "john", chapter: 17, verse: 14, endVerse: 26, src: "img/ms/vat-142.jpg", label: "John 17" },
   { book: "john", chapter: 18, verse: 1, endVerse: 20, src: "img/ms/vat-143.jpg", label: "John 18" },
   { book: "john", chapter: 18, verse: 21, endVerse: 40, src: "img/ms/vat-144.jpg", label: "John 18" },
-  { book: "john", chapter: 19, verse: 1, endVerse: 42, src: "img/ms/vat-145.jpg", label: "John 19" },
+  {
+    book: "john", chapter: 19, verse: 1, endVerse: 42,
+    src: "img/ms/john19.png", label: "John 19",
+    credit: {
+      name: "Papyrus 66",
+      detail: "Cologne fragment of the Bodmer papyrus, early third century. This side keeps parts of John 19:18–20 and 19:23–24. Photograph by the Institut für Altertumskunde, University of Cologne, cropped. Licensed CC BY 4.0",
+      href: "https://papyri.uni-koeln.de/stueck/tm61627",
+      license: "CC BY 4.0",
+      licenseHref: "https://creativecommons.org/licenses/by/4.0/deed.en"
+    }
+  },
   { book: "john", chapter: 20, verse: 1, endVerse: 16, src: "img/ms/vat-146.jpg", label: "John 20" },
   { book: "john", chapter: 20, verse: 17, endVerse: 31, src: "img/ms/vat-147.jpg", label: "John 20" },
   { book: "john", chapter: 21, verse: 1, endVerse: 25, src: "img/ms/vat-148.jpg", label: "John 21" },
@@ -158,7 +172,17 @@ var MANUSCRIPT_LEAVES = [
   { book: "mark", chapter: 15, verse: 1, endVerse: 24, src: "img/ms/vat-067.jpg", label: "Mark 15" },
   { book: "mark", chapter: 15, verse: 25, endVerse: 47, src: "img/ms/vat-068.jpg", label: "Mark 15" },
   { book: "mark", chapter: 16, verse: 1, endVerse: 20, src: "img/ms/vat-069.jpg", label: "Mark 16" },
-  { book: "matthew", chapter: 1, verse: 1, endVerse: 25, src: "img/ms/vat-001.jpg", label: "Matthew 1" },
+  {
+    book: "matthew", chapter: 1, verse: 1, endVerse: 25,
+    src: "img/ms/matt1_9.jpg", label: "Matthew 1",
+    credit: {
+      name: "Papyrus 1",
+      detail: "Oxyrhynchus papyrus, third century, with Matthew 1:1–9 and 1:12. Object E2746. Courtesy of the Penn Museum. For educational use",
+      href: "https://collections.penn.museum/collections/object/254486",
+      license: "Penn Museum",
+      licenseHref: "https://www.penn.museum"
+    }
+  },
   { book: "matthew", chapter: 2, verse: 1, endVerse: 23, src: "img/ms/vat-002.jpg", label: "Matthew 2" },
   { book: "matthew", chapter: 3, verse: 1, endVerse: 8, src: "img/ms/vat-003.jpg", label: "Matthew 3" },
   { book: "matthew", chapter: 3, verse: 9, endVerse: 17, src: "img/ms/vat-004.jpg", label: "Matthew 3" },
